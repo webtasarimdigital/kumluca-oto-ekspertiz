@@ -1,0 +1,9 @@
+{
+  "name": "Dynobil Kumluca Oto Ekspertiz",
+  "short_name": "Kumluca Ekspertiz",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d10",
+  "theme_color": "#f68220",
+  "icons": [{ "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
