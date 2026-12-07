@@ -1,28 +1,44 @@
-# Dynobil Kumluca Oto Ekspertiz — Web Sitesi (Taslak v1)
+# Dynobil Kumluca Oto Ekspertiz — Web Sitesi
 
-Hedef anahtar kelime: **"kumluca oto ekspertiz"** (ve "kumluca ekspertiz", "finike oto ekspertiz", "demre oto ekspertiz").
+Hedef anahtar kelime: **"kumluca oto ekspertiz"** (+ "kumluca ekspertiz", "dynobil kumluca", "finike / demre oto ekspertiz").
 
-Saf HTML + CSS + JS; derleme gerektirmez. Herhangi bir statik hostinge (Netlify, Vercel, GitHub Pages, cPanel) doğrudan yüklenebilir.
+**Teknoloji:** Next.js 16 (App Router) · React 19 · TypeScript · Lenis (yumuşak kaydırma). Sayfa statik olarak üretilir; Vercel'de ek ayar gerekmez.
 
-## Dosyalar
-| Dosya | Açıklama |
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # üretim derlemesi
+```
+
+## Yapı
+| Yol | Ne işe yarar |
 |---|---|
-| `index.html` | Tek sayfa site, tüm SEO meta etiketleri ve Schema.org (AutoRepair + FAQPage) verisi |
-| `assets/css/style.css` | Tasarım ve animasyonlar (Dynobil turuncusu `#F68220`) |
-| `assets/js/main.js` | Dyno göstergesi, sayaçlar, kaydırma animasyonları, manyetik butonlar, "şu an açık" rozeti |
-| `assets/img/og-image.jpg` | WhatsApp/sosyal medya paylaşım görseli |
-| `robots.txt`, `sitemap.xml`, `site.webmanifest`, `404.html` | Teknik SEO dosyaları |
+| `lib/site.ts` | **Tüm işletme bilgileri tek yerde**: telefon, adres, saatler, hizmetler, SSS, yorumlar, galeri, kontrol noktaları |
+| `app/page.tsx` | Ana sayfa + Schema.org verisi (AutoRepair, WebSite, FAQPage) |
+| `app/layout.tsx` | SEO meta etiketleri, Open Graph, fontlar |
+| `app/globals.css` | Tasarım sistemi ve tüm animasyonlar |
+| `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts` | Otomatik `/sitemap.xml`, `/robots.txt`, manifest |
+| `components/Inspection.tsx` | Kaydırdıkça ilerleyen "canlı ekspertiz" bölümü |
+| `components/Gauge.tsx` | Hero'daki animasyonlu dyno göstergesi |
+| `components/Gallery.tsx` | Galeri + tam ekran görüntüleyici (klavye destekli) |
+| `components/Motion.tsx` | Kaydırma animasyonları, sayaçlar, manyetik butonlar, özel imleç |
 
-## Yayına almadan önce yapılacaklar
-1. **Alan adı:** Tüm `https://kumlucaotoekspertiz.com/` geçen yerleri gerçek alan adınızla değiştirin (`index.html`, `robots.txt`, `sitemap.xml`). Mümkünse anahtar kelimeyi içeren bir alan adı alın (ör. `kumlucaotoekspertiz.com`).
-2. **Fotoğraflar:** Galeri görselleri şu an Google Haritalar'daki işletme fotoğraflarından doğrudan çağrılıyor. Kalıcılık ve hız için bu fotoğrafları (ve Instagram'daki en iyi karelerinizi) `assets/img/` içine `.webp` olarak koyup `src` adreslerini değiştirin. Dosya adlarını SEO uyumlu verin: `kumluca-oto-ekspertiz-dyno-test.webp` gibi.
-3. **Instagram linki:** `instagram.com/dynobil_kumluca` şu an "sayfa bulunamadı" veriyor; doğru kullanıcı adını yazın.
-4. **Logo:** Şu an logo yerine SVG gösterge ikonu + yazı var. Resmi Dynobil logosunu kullanmak isterseniz `.logo__mark` içine koyabilirsiniz.
+## Ortam değişkeni
+Vercel → Settings → Environment Variables:
+```
+NEXT_PUBLIC_SITE_URL=https://alanadiniz.com
+```
+Canonical, sitemap, robots ve Open Graph adresleri buradan üretilir (varsayılan: `https://kumlucaotoekspertiz.com`).
+
+## Yayına almadan önce
+1. **Alan adı:** Anahtar kelimeyi içeren bir alan adı bağlayın ve `NEXT_PUBLIC_SITE_URL`'i ayarlayın.
+2. **Fotoğraflar:** Galeri şu an Google Haritalar işletme fotoğraflarını kullanıyor (Next.js otomatik olarak AVIF/WebP'ye çevirip küçültüyor). Kalıcılık için kendi fotoğraflarınızı `public/img/` altına koyup `lib/site.ts`'deki `gallery` listesini güncelleyin. Dosya adları SEO uyumlu olsun: `kumluca-oto-ekspertiz-dyno-test.jpg`.
+3. **Instagram:** `instagram.com/dynobil_kumluca` şu an "sayfa bulunamadı" veriyor — doğru kullanıcı adını `lib/site.ts` içinde düzeltin.
 
 ## Google'da 1. sayfa için kontrol listesi
-- [ ] Siteyi yayına alın, **Google Search Console**'a ekleyin ve `sitemap.xml` gönderin.
-- [ ] **Google İşletme Profili**'nde "Web sitesi" alanına bu sitenin adresini ekleyin (şu an boş görünüyor — yerel sıralamada en büyük etkenlerden biri).
-- [ ] İşletme adı, adres ve telefon (NAP) her yerde aynı olsun: *Dynobil Kumluca Oto Ekspertiz · Meydan Mah. Ahmet Ali Ağa Blv. No:77 · 0553 644 77 43*. Eski `kumluca.dynobil.com` sitesindeki 0543 269 97 97 numarası ve saatler güncel değil; Dynobil merkezden güncelletin.
-- [ ] Müşterilerden yorumlarında "Kumluca" ve "ekspertiz" geçen Google yorumları istemeye devam edin; tüm yorumlara yanıt verin.
-- [ ] Google İşletme Profili'ne haftada 1–2 gönderi + fotoğraf ekleyin.
-- [ ] Dynobil'in bayi sayfasından (`dynobil.com/bayiler/kumluca-oto-ekspertiz`) bu siteye link verilmesini isteyin.
+- [ ] Siteyi **Google Search Console**'a ekleyin, `/sitemap.xml` gönderin, ana sayfa için "Dizine eklenmesini iste" deyin.
+- [ ] **Google İşletme Profili** → "Web sitesi" alanına bu siteyi ekleyin (şu an boş). Yerel sıralamada en etkili adımlardan biri.
+- [ ] İşletme adı, adres ve telefon her yerde birebir aynı olsun: *Dynobil Kumluca Oto Ekspertiz · Meydan Mah. Ahmet Ali Ağa Blv. No:77 · 0553 644 77 43*. Eski `kumluca.dynobil.com` sitesindeki 0543 269 97 97 numarası ve saatler güncel değil; Dynobil merkezden güncelletin.
+- [ ] Müşterilerden "Kumluca" ve "ekspertiz" kelimelerinin geçtiği Google yorumları isteyin, her yoruma yanıt verin.
+- [ ] Google İşletme Profili'ne haftada 1–2 fotoğraf / gönderi ekleyin.
+- [ ] Dynobil bayi sayfasından (`dynobil.com/bayiler/kumluca-oto-ekspertiz`) bu siteye link verilmesini isteyin.
