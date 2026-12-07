@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
 import Gallery from "@/components/Gallery";
 import OpenBadge from "@/components/OpenBadge";
+import QuickBar from "@/components/QuickBar";
 import {
   ArrowIcon, AwardIcon, CheckIcon, ClockIcon, CrossIcon, DocIcon, DropIcon, GaugeIcon, GlobeIcon,
   InstagramIcon, Mark, PhoneIcon, PinIcon, ShieldIcon, StarIcon, TimerIcon, UvIcon, WhatsAppIcon,
@@ -484,13 +485,8 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* ================= MOBİL ALT ÇUBUK ================= */}
-      <nav className="mbar" aria-label="Hızlı iletişim">
-        <a href={tel}><PhoneIcon className="i" /> Ara</a>
-        <a href={site.whatsapp} target="_blank" rel="noopener"><WhatsAppIcon className="i" /> WhatsApp</a>
-        <a href={site.directionsUrl} target="_blank" rel="noopener"><PinIcon className="i" /> Yol Tarifi</a>
-      </nav>
-      <a className="wa-float" href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><WhatsAppIcon /></a>
+      {/* ================= HIZLI ERİŞİM (mobil alt çubuk + yukarı çık) ================= */}
+      <QuickBar />
     </>
   );
 }
