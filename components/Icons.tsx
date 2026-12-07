@@ -79,3 +79,33 @@ export const Mark = ({ className }: P) => (
     <circle cx="20" cy="21" r="3.4" fill="currentColor" />
   </svg>
 );
+
+const line = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+
+export const ShieldIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><path d="M12 3l8 3v6c0 4.6-3.4 8.2-8 9-4.6-.8-8-4.4-8-9V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+);
+export const GaugeIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><path d="M4 17a8 8 0 1 1 16 0" /><path d="M12 17l4-5" /><circle cx="12" cy="17" r="1.2" /></svg>
+);
+export const DocIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h4" /></svg>
+);
+export const AwardIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><circle cx="12" cy="9" r="5.5" /><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5" /></svg>
+);
+export const TimerIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9.5 2.5h5" /></svg>
+);
+export const UvIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" /></svg>
+);
+export const DropIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" /><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" /></svg>
+);
+export const GlobeIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...line}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" /></svg>
+);
+export const StarIcon = ({ className }: P) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" /></svg>
+);

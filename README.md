@@ -2,7 +2,7 @@
 
 Hedef anahtar kelime: **"kumluca oto ekspertiz"** (+ "kumluca ekspertiz", "dynobil kumluca", "finike / demre oto ekspertiz").
 
-**Teknoloji:** Next.js 16 (App Router) · React 19 · TypeScript · Lenis (yumuşak kaydırma). Sayfa statik olarak üretilir; Vercel'de ek ayar gerekmez.
+**Teknoloji:** Next.js 16 (App Router) · React 19 · TypeScript. Sayfa statik olarak üretilir; Vercel'de ek ayar gerekmez. Animasyonlar hafif (yalnızca transform/opacity, tek seferlik) — mobilde takılma yapmaz.
 
 ```bash
 npm install
@@ -18,21 +18,20 @@ npm run build   # üretim derlemesi
 | `app/layout.tsx` | SEO meta etiketleri, Open Graph, fontlar |
 | `app/globals.css` | Tasarım sistemi ve tüm animasyonlar |
 | `app/sitemap.ts`, `app/robots.ts`, `app/manifest.ts` | Otomatik `/sitemap.xml`, `/robots.txt`, manifest |
-| `components/Inspection.tsx` | Kaydırdıkça ilerleyen "canlı ekspertiz" bölümü |
-| `components/Gauge.tsx` | Hero'daki animasyonlu dyno göstergesi |
 | `components/Gallery.tsx` | Galeri + tam ekran görüntüleyici (klavye destekli) |
-| `components/Motion.tsx` | Kaydırma animasyonları, sayaçlar, manyetik butonlar, özel imleç |
+| `components/Header.tsx` | Üst bar, sabit menü, mobil menü |
+| `components/Reveal.tsx` | Görünür olunca belirme animasyonları ve sayaçlar |
 
 ## Ortam değişkeni
 Vercel → Settings → Environment Variables:
 ```
 NEXT_PUBLIC_SITE_URL=https://alanadiniz.com
 ```
-Canonical, sitemap, robots ve Open Graph adresleri buradan üretilir (varsayılan: `https://kumlucaotoekspertiz.com`).
+Canonical, sitemap, robots ve Open Graph adresleri buradan üretilir (varsayılan: `https://kumluca-oto-ekspertiz.vercel.app`).
 
 ## Yayına almadan önce
 1. **Alan adı:** Anahtar kelimeyi içeren bir alan adı bağlayın ve `NEXT_PUBLIC_SITE_URL`'i ayarlayın.
-2. **Fotoğraflar:** Galeri şu an Google Haritalar işletme fotoğraflarını kullanıyor (Next.js otomatik olarak AVIF/WebP'ye çevirip küçültüyor). Kalıcılık için kendi fotoğraflarınızı `public/img/` altına koyup `lib/site.ts`'deki `gallery` listesini güncelleyin. Dosya adları SEO uyumlu olsun: `kumluca-oto-ekspertiz-dyno-test.jpg`.
+2. **Fotoğraflar:** Tüm görseller Google İşletme Profilinizdeki fotoğraflardan geliyor (Next.js otomatik olarak AVIF/WebP'ye çevirip küçültüyor). Çoğu 1024 px; daha net bir görünüm için yüksek çözünürlüklü fotoğraflarınızı `public/img/` altına koyup `lib/site.ts`'deki `photos` listesinde ilgili `src` değerini değiştirin. Dosya adları SEO uyumlu olsun: `kumluca-oto-ekspertiz-dyno-test.jpg`.
 3. **Instagram:** `instagram.com/dynobil_kumluca` şu an "sayfa bulunamadı" veriyor — doğru kullanıcı adını `lib/site.ts` içinde düzeltin.
 
 ## Google'da 1. sayfa için kontrol listesi

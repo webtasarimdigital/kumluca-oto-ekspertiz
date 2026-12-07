@@ -1,17 +1,17 @@
 import Image from "next/image";
-import { SITE_URL, site, services, steps, reviews, faqs, comparison, featureImage } from "@/lib/site";
-import Motion from "@/components/Motion";
-import Nav from "@/components/Nav";
-import Gauge from "@/components/Gauge";
-import Car from "@/components/Car";
-import Inspection from "@/components/Inspection";
+import {
+  SITE_URL, site, photos, services, extras, steps, values, comparison, reviews, faqs,
+} from "@/lib/site";
+import Header from "@/components/Header";
+import Reveal from "@/components/Reveal";
 import Gallery from "@/components/Gallery";
 import OpenBadge from "@/components/OpenBadge";
 import {
-  ArrowIcon, CheckIcon, ClockIcon, CrossIcon, InstagramIcon, Mark, PhoneIcon, PinIcon, ServiceIcon, WhatsAppIcon,
+  ArrowIcon, AwardIcon, CheckIcon, ClockIcon, CrossIcon, DocIcon, DropIcon, GaugeIcon, GlobeIcon,
+  InstagramIcon, Mark, PhoneIcon, PinIcon, ShieldIcon, StarIcon, TimerIcon, UvIcon, WhatsAppIcon,
 } from "@/components/Icons";
 
-/* ---------- Yapılandırılmış veri (Google zengin sonuçlar + yerel SEO) ---------- */
+/* ---------- Yapılandırılmış veri (yerel SEO + zengin sonuçlar) ---------- */
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -21,14 +21,13 @@ const jsonLd = {
       name: site.name,
       alternateName: ["Kumluca Oto Ekspertiz", "Dynobil Kumluca Oto Ekspertiz Yetkili Bayi"],
       description:
-        "Kumluca'da Dynobil yetkili bayi olarak ikinci el araçlar için dyno motor performans testi, kaporta-boya analizi, alt takım, fren-süspansiyon ve OBD arıza tespiti içeren tarafsız oto ekspertiz hizmeti.",
+        "Kumluca'da Dynobil yetkili bayi olarak ikinci el araçlar için dinamometre performans testi, kaporta-boya, beyin (OBD), fren, süspansiyon, yanal kayma ve alt takım kontrolü içeren tarafsız oto ekspertiz hizmeti.",
       url: `${SITE_URL}/`,
       telephone: site.phoneE164,
-      image: `${SITE_URL}/og-image.jpg`,
+      image: [`${SITE_URL}/og-image.jpg`, photos.building.src, photos.hall.src, photos.storefront.src],
       logo: `${SITE_URL}/icon.svg`,
       priceRange: "₺₺",
       currenciesAccepted: "TRY",
-      paymentAccepted: "Nakit, Kredi Kartı",
       address: {
         "@type": "PostalAddress",
         streetAddress: site.address.street,
@@ -53,35 +52,24 @@ const jsonLd = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Oto ekspertiz hizmetleri",
-        itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title } })),
+        itemListElement: [...services, ...extras].map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title } })),
       },
     },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#site`,
-      url: `${SITE_URL}/`,
-      name: "Kumluca Oto Ekspertiz",
-      inLanguage: "tr-TR",
-      publisher: { "@id": `${SITE_URL}/#isletme` },
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: "Kumluca Oto Ekspertiz", inLanguage: "tr-TR", publisher: { "@id": `${SITE_URL}/#isletme` } },
+    { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ],
 };
 
-const tape = ["Dyno Motor Testi", "Kaporta-Boya Analizi", "Alt Takım Kontrolü", "Fren Testi", "Süspansiyon Testi", "OBD Arıza Tespiti", "Yanal Kayma", "Detaylı Rapor"];
+const extraIcons = [UvIcon, DropIcon, GlobeIcon];
+const valueIcons = [ShieldIcon, GaugeIcon, AwardIcon];
 
-function SplitWord({ text, offset = 0 }: { text: string; offset?: number }) {
+function SectionHead({ kicker, title, lead, center = false, id }: { kicker: string; title: React.ReactNode; lead?: string; center?: boolean; id: string }) {
   return (
-    <span className="split" aria-hidden="true">
-      {Array.from(text).map((ch, i) => (
-        <span key={i} className="char" style={{ ["--ci" as string]: i + offset }}>
-          {ch === " " ? " " : ch}
-        </span>
-      ))}
-    </span>
+    <header className={`shead${center ? " shead--center" : ""}`}>
+      <p className="kicker" data-reveal>{kicker}</p>
+      <h2 id={id} className="shead__title" data-reveal>{title}</h2>
+      {lead && <p className="shead__lead" data-reveal>{lead}</p>}
+    </header>
   );
 }
 
@@ -90,177 +78,189 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Motion />
-      <Nav />
+      <Reveal />
+      <Header />
 
       <main id="top">
-        {/* =================== HERO =================== */}
+        {/* ================= HERO ================= */}
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero__bg" aria-hidden="true">
-            <div className="hero__grid" />
-            <div className="hero__aura" />
-            <div className="hero__aura hero__aura--2" />
-            <div className="hero__streaks"><i /><i /><i /><i /><i /></div>
-          </div>
-
-          <div className="wrap hero__inner">
+          <div className="wrap hero__grid">
             <div className="hero__copy">
-              <p className="eyebrow hero__eyebrow">
-                <span className="pulse-dot" /> Dynobil Yetkili Bayi · Kumluca / Antalya
+              <p className="hero__badge">
+                <span className="hero__badge-dot" /> Dynobil Yetkili Bayi · Kumluca / Antalya
               </p>
-
               <h1 id="hero-title" className="hero__title">
-                <span className="sr-only">Kumluca Oto Ekspertiz</span>
-                <span className="hero__line"><SplitWord text="Kumluca" /></span>
-                <span className="hero__line hero__line--accent"><SplitWord text="Oto" offset={7} /></span>
-                <span className="hero__line hero__line--accent"><SplitWord text="Ekspertiz" offset={10} /></span>
+                Kumluca Oto Ekspertiz
+                <span>İkinci el araçta tarafsız, cihazlı ve belgeli kontrol.</span>
               </h1>
-
               <p className="hero__lead">
-                İkinci el araç alırken soru işareti kalmasın. Aracı <strong>liftle kaldırıyor</strong>, <strong>dyno test</strong> cihazıyla
-                motor gücünü ölçüyor, kaportadan beyne kadar her şeyi <strong>tarafsız ve belgeli</strong> raporluyoruz.
+                Dynobil Kumluca olarak aracınızı dinamometre, fren-süspansiyon test hattı, boya ölçüm ve beyin okuma
+                cihazlarıyla inceliyor; sonuçları anlaşılır bir raporla alıcıya ve satıcıya tarafsızca sunuyoruz.
               </p>
-
               <div className="btn-row hero__actions">
-                <a className="btn btn--primary btn--lg" href={tel} data-magnetic>
-                  <PhoneIcon className="i" /> Randevu Al
-                </a>
-                <a className="btn btn--ghost btn--lg" href={site.whatsapp} target="_blank" rel="noopener" data-magnetic>
-                  <WhatsAppIcon className="i" /> WhatsApp&apos;tan Yaz
-                </a>
+                <a className="btn btn--primary btn--lg" href={tel}><PhoneIcon className="i" /> Randevu Al: {site.phone}</a>
+                <a className="btn btn--outline btn--lg" href={site.whatsapp} target="_blank" rel="noopener"><WhatsAppIcon className="i" /> WhatsApp</a>
               </div>
-
-              <ul className="hero__proof">
+              <ul className="hero__trust">
                 <li>
-                  <b>4,9</b>
-                  <span><i className="stars" aria-label="5 üzerinden 4,9">★★★★★</i>Google · {site.rating.count} yorum</span>
+                  <span className="hero__stars" aria-hidden="true">{Array.from({ length: 5 }).map((_, i) => <StarIcon key={i} className="star" />)}</span>
+                  <span><b>{site.rating.value}/5</b> Google · {site.rating.count} yorum</span>
                 </li>
-                <li><b>45<small>dk</small></b><span>Ortalama<br />rapor süresi</span></li>
-                <li><b>250<small>+</small></b><span>Dynobil bayisi<br />81 ilde</span></li>
+                <li><ShieldIcon className="i" /><span><b>TSE onaylı</b> test cihazları</span></li>
+                <li><TimerIcon className="i" /><span><b>45–60 dk</b> içinde rapor</span></li>
               </ul>
             </div>
 
-            <div className="hero__visual" aria-hidden="true">
-              <Gauge />
-              <div className="hero__car">
-                <Car className="car--hero" />
-                <span className="scanline" />
-                <span className="chip" style={{ ["--x" as string]: "16%", ["--y" as string]: "8%", ["--cd" as string]: "0s" }}>Boya · 98 µm ✓</span>
-                <span className="chip" style={{ ["--x" as string]: "62%", ["--y" as string]: "-6%", ["--cd" as string]: "1.4s" }}>OBD · 0 hata ✓</span>
-                <span className="chip" style={{ ["--x" as string]: "70%", ["--y" as string]: "74%", ["--cd" as string]: "2.8s" }}>Fren · %94 ✓</span>
-                <span className="chip" style={{ ["--x" as string]: "4%", ["--y" as string]: "74%", ["--cd" as string]: "4.2s" }}>Süspansiyon ✓</span>
+            <div className="hero__media">
+              <figure className="hero__main">
+                <Image src={photos.storefront.src} alt={photos.storefront.alt} fill priority sizes="(max-width: 1000px) 92vw, 40vw" />
+              </figure>
+              <figure className="hero__sub">
+                <Image src={photos.hall.src} alt={photos.hall.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
+              </figure>
+              <div className="hero__card">
+                <ClockIcon className="i" />
+                <div>
+                  <small>Çalışma saatleri</small>
+                  <b>{site.hours}</b>
+                  <OpenBadge />
+                </div>
               </div>
             </div>
           </div>
-
-          <a href="#ekspertiz" className="hero__scroll" aria-label="Aşağı kaydır">
-            <span>Kaydır</span>
-            <i />
-          </a>
         </section>
 
-        {/* =================== ŞERİT =================== */}
-        <div className="tapes" aria-hidden="true">
-          <div className="tape tape--a">
-            <div className="tape__track">{[...tape, ...tape].map((t, i) => <span key={i}>{t}</span>)}</div>
-          </div>
-          <div className="tape tape--b">
-            <div className="tape__track">{[...tape, ...tape].reverse().map((t, i) => <span key={i}>{t}</span>)}</div>
-          </div>
-        </div>
-
-        {/* =================== RAKAMLAR =================== */}
-        <section className="stats" aria-label="Rakamlarla Dynobil Kumluca">
-          <div className="wrap stats__grid">
+        {/* ================= GÜVEN ŞERİDİ ================= */}
+        <section className="assure" aria-label="Neden bize güvenebilirsiniz">
+          <div className="wrap assure__grid">
             {[
-              { v: 4.9, dec: 1, suf: "★", t: "Google puanı", s: `${site.rating.count} gerçek müşteri yorumu` },
-              { v: 250, suf: "+", t: "Dynobil bayisi", s: "81 ilde aynı standart" },
-              { v: 15, suf: " yıl", t: "Marka tecrübesi", s: "Türkiye'nin ilk kurumsal ekspertizi" },
-              { v: 6, suf: " gün", t: "Haftada hizmet", s: "Pzt–Cmt 08:00–19:00" },
-            ].map((s) => (
-              <div className="stat" key={s.t} data-reveal data-spot>
-                <b><span data-count={s.v} data-dec={s.dec ?? 0}>0</span>{s.suf}</b>
-                <p>{s.t}</p>
-                <small>{s.s}</small>
+              { I: ShieldIcon, t: "Tarafsız ekspertiz", s: "Alıcıya ve satıcıya eşit mesafe" },
+              { I: GaugeIcon, t: "Cihazlı ölçüm", s: "Dinamometre ve test hattı" },
+              { I: DocIcon, t: "Belgeli rapor", s: "Yazılı ve görsel sonuçlar" },
+              { I: AwardIcon, t: "Dynobil güvencesi", s: "81 ilde 250+ bayi" },
+            ].map(({ I, t, s }) => (
+              <div className="assure__item" key={t} data-reveal>
+                <span className="assure__icon"><I className="i" /></span>
+                <span><b>{t}</b><small>{s}</small></span>
               </div>
             ))}
           </div>
         </section>
 
-        {/* =================== CANLI EKSPERTİZ =================== */}
-        <Inspection />
-
-        {/* =================== HİZMETLER =================== */}
-        <section className="section" id="hizmetler" aria-labelledby="svc-title">
-          <div className="wrap">
-            <header className="section-head section-head--split">
-              <div>
-                <p className="eyebrow" data-reveal><span className="pulse-dot" /> Hizmetlerimiz</p>
-                <h2 id="svc-title" className="h2" data-reveal>
-                  Kumluca&apos;da aracınızın <em className="grad">A&apos;dan Z&apos;ye</em> ekspertizi
-                </h2>
+        {/* ================= KURUMSAL ================= */}
+        <section className="section" id="kurumsal" aria-labelledby="about-title">
+          <div className="wrap about">
+            <div className="about__media">
+              <figure className="about__a" data-reveal="image">
+                <Image src={photos.building.src} alt={photos.building.alt} fill sizes="(max-width: 1000px) 92vw, 34vw" />
+              </figure>
+              <figure className="about__b" data-reveal="image">
+                <Image src={photos.signNight.src} alt={photos.signNight.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
+              </figure>
+              <div className="about__stamp" data-reveal>
+                <b><span data-count="250">0</span>+</b>
+                <span>Dynobil bayisi<br />81 ilde</span>
               </div>
-              <p className="lead" data-reveal>
-                TSE onaylı cihazlar ve deneyimli ekibimizle motor-mekanikten kaporta-boyaya kadar aracın her noktasını test ediyor,
-                sonuçları anlaşılır bir raporla size anlatıyoruz.
-              </p>
-            </header>
+            </div>
 
-            <div className="bento">
-              {services.map((s, i) => (
-                <article key={s.title} className={`bcard bcard--${i}`} data-reveal data-spot data-tilt>
-                  <span className="bcard__no">{String(i + 1).padStart(2, "0")}</span>
-                  <div className="bcard__icon"><ServiceIcon name={s.icon} /></div>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  {i === 0 && (
-                    <div className="bcard__viz" aria-hidden="true">
-                      {Array.from({ length: 28 }).map((_, k) => (
-                        <i key={k} style={{ ["--h" as string]: `${28 + Math.round(60 * Math.sin((k / 27) * Math.PI) ** 1.4)}%`, ["--k" as string]: k }} />
-                      ))}
+            <div className="about__copy">
+              <SectionHead
+                id="about-title"
+                kicker="Kurumsal"
+                title={<>Kumluca&apos;nın kurumsal <em>oto ekspertiz</em> noktası</>}
+              />
+              <p data-reveal>
+                Dynobil Kumluca Oto Ekspertiz, Türkiye&apos;nin ilk kurumsal oto ekspertiz markası Dynobil&apos;in Kumluca yetkili
+                bayisidir. Ahmet Ali Ağa Bulvarı üzerindeki tesisimizde, ikinci el araç alım-satımında karar vermenizi
+                kolaylaştıracak tüm testleri tek çatı altında yapıyoruz.
+              </p>
+              <p data-reveal>
+                Amacımız, aracın gerçek durumunu ölçülebilir verilerle ortaya koymak. Bu nedenle her ekspertizde aynı
+                standart prosedürü uyguluyor, sonuçları yazılı ve görsel olarak belgeliyor, raporu alıcı ve satıcıya birlikte açıklıyoruz.
+              </p>
+
+              <div className="values">
+                {values.map((v, i) => {
+                  const I = valueIcons[i];
+                  return (
+                    <div className="value" key={v.title} data-reveal>
+                      <I className="value__i" />
+                      <div><h3>{v.title}</h3><p>{v.text}</p></div>
                     </div>
-                  )}
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div className="wrap figures">
+            {[
+              { v: 4.9, dec: 1, suf: "/5", t: "Google müşteri puanı" },
+              { v: 93, suf: "", t: "Doğrulanmış Google yorumu" },
+              { v: 15, suf: " yıl", t: "Dynobil sektör tecrübesi" },
+              { v: 6, suf: " gün", t: "Haftalık hizmet günü" },
+            ].map((f) => (
+              <div className="figure" key={f.t} data-reveal>
+                <b><span data-count={f.v} data-dec={f.dec ?? 0}>0</span>{f.suf}</b>
+                <span>{f.t}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= HİZMETLER ================= */}
+        <section className="section section--tint" id="hizmetler" aria-labelledby="svc-title">
+          <div className="wrap">
+            <div className="shead-row">
+              <SectionHead
+                id="svc-title"
+                kicker="Hizmetlerimiz"
+                title={<>Kumluca&apos;da kapsamlı <em>araç ekspertizi</em></>}
+                lead="Aracınız, Dynobil standartlarında belirlenmiş test adımlarından geçer. Her test, kalibre edilmiş cihazlarla ve uzman personel tarafından yapılır."
+              />
+              <a className="btn btn--dark" href={tel} data-reveal>Paket bilgisi alın <ArrowIcon className="i" /></a>
+            </div>
+
+            <div className="services">
+              {services.map((s, i) => (
+                <article className="service" key={s.title} data-reveal>
+                  <figure className="service__img">
+                    <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 23vw" />
+                    <span className="service__no">{String(i + 1).padStart(2, "0")}</span>
+                  </figure>
+                  <div className="service__body">
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                  </div>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* =================== KARŞILAŞTIRMA =================== */}
-        <section className="section section--alt" aria-labelledby="cmp-title">
-          <div className="wrap">
-            <header className="section-head section-head--center">
-              <p className="eyebrow" data-reveal><span className="pulse-dot" /> Fark nerede?</p>
-              <h2 id="cmp-title" className="h2" data-reveal>
-                Ekspertizsiz almak <em className="grad">şans</em>, ekspertizle almak <em className="grad">bilgi</em>
-              </h2>
-            </header>
-            <div className="compare">
-              <div className="compare__col compare__col--bad" data-reveal>
-                <h3><CrossIcon className="i" /> Ekspertizsiz alırsanız</h3>
-                <ul>{comparison.without.map((t) => <li key={t}><CrossIcon className="i" />{t}</li>)}</ul>
-              </div>
-              <div className="compare__vs" aria-hidden="true">VS</div>
-              <div className="compare__col compare__col--good" data-reveal data-spot>
-                <h3><CheckIcon className="i" /> Dynobil Kumluca ile</h3>
-                <ul>{comparison.with.map((t) => <li key={t}><CheckIcon className="i" />{t}</li>)}</ul>
-                <a className="btn btn--dark" href={tel} data-magnetic>Randevu al <ArrowIcon className="i" /></a>
+            <div className="extras">
+              <p className="extras__label" data-reveal>Ek hizmetler</p>
+              <div className="extras__grid">
+                {extras.map((x, i) => {
+                  const I = extraIcons[i];
+                  return (
+                    <div className="extra" key={x.title} data-reveal>
+                      <span className="extra__icon"><I className="i" /></span>
+                      <div><h3>{x.title}</h3><p>{x.text}</p></div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </section>
 
-        {/* =================== SÜREÇ =================== */}
+        {/* ================= SÜREÇ ================= */}
         <section className="section" id="surec" aria-labelledby="proc-title">
           <div className="wrap">
-            <header className="section-head">
-              <p className="eyebrow" data-reveal><span className="pulse-dot" /> Nasıl çalışıyoruz?</p>
-              <h2 id="proc-title" className="h2" data-reveal>4 adımda <em className="grad">güvenli karar</em></h2>
-            </header>
-            <ol className="timeline">
+            <SectionHead id="proc-title" kicker="Ekspertiz süreci" title={<>Dört adımda <em>güvenli karar</em></>} center />
+            <ol className="process">
               {steps.map((s, i) => (
-                <li key={s.title} className="tstep" data-reveal>
-                  <span className="tstep__no">{i + 1}</span>
+                <li className="process__step" key={s.title} data-reveal>
+                  <span className="process__no">{String(i + 1).padStart(2, "0")}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
                 </li>
@@ -269,164 +269,130 @@ export default function Home() {
           </div>
         </section>
 
-        {/* =================== NEDEN BİZ + REHBER =================== */}
-        <section className="section section--alt" id="neden" aria-labelledby="why-title">
-          <div className="wrap why">
-            <div className="why__media" data-reveal>
-              <div className="why__frame" data-parallax="0.06">
-                <Image src={featureImage} alt="Dynobil Kumluca Oto Ekspertiz bayisinde araç ekspertiz alanı" fill sizes="(max-width: 1000px) 92vw, 46vw" />
-              </div>
-              <div className="why__badge">
-                <b>TSE</b>
-                <span>Onaylı<br />test cihazları</span>
-              </div>
-              <div className="why__rating">
-                <i className="stars">★★★★★</i>
-                <b>4,9 / 5</b>
-                <span>{site.rating.count} Google yorumu</span>
-              </div>
+        {/* ================= FOTOĞRAF BANDI ================= */}
+        <section className="band" aria-label="Randevu çağrısı">
+          <Image src={photos.rollers.src} alt="" fill sizes="100vw" className="band__img" />
+          <div className="band__shade" />
+          <div className="wrap band__inner">
+            <div data-reveal>
+              <p className="kicker kicker--light">Almadan önce</p>
+              <h2 className="band__title">Aracı tahminle değil,<br />ölçümle alın.</h2>
             </div>
-            <div className="why__copy">
-              <p className="eyebrow" data-reveal><span className="pulse-dot" /> Neden Dynobil Kumluca?</p>
-              <h2 id="why-title" className="h2" data-reveal>Tarafsız, belgeli ve <em className="grad">Kumluca&apos;da</em></h2>
-              <p data-reveal>
-                Dynobil, Türkiye&apos;nin ilk kurumsal oto ekspertiz markası. Kumluca bayimiz olarak bu standardı Finike, Demre,
-                Mavikent ve tüm Batı Antalya&apos;ya taşıyoruz. Alıcıya da satıcıya da aynı mesafedeyiz; işimiz aracın gerçeğini
-                ortaya koymak.
-              </p>
-              <ul className="checks">
-                {[
-                  "Alıcı ve satıcıyla şeffaf, tarafsız iletişim",
-                  "Son teknoloji, TSE onaylı test cihazları",
-                  "Yazılı + görsel, anlaşılır ekspertiz raporu",
-                  "Dynobil güvencesi — 81 ilde tanınan marka",
-                  "Merkezi konum: Ahmet Ali Ağa Bulvarı üzerinde",
-                ].map((c) => (
-                  <li key={c} data-reveal><CheckIcon className="i" />{c}</li>
-                ))}
-              </ul>
+            <div className="band__actions" data-reveal>
+              <a className="btn btn--primary btn--lg" href={tel}><PhoneIcon className="i" /> {site.phone}</a>
+              <a className="btn btn--glass btn--lg" href={site.whatsapp} target="_blank" rel="noopener"><WhatsAppIcon className="i" /> WhatsApp ile randevu</a>
             </div>
-          </div>
-
-          <div className="wrap guide">
-            <article className="guide__card" data-reveal>
-              <h2 className="h3">Kumluca&apos;da ikinci el araç alırken ekspertiz rehberi</h2>
-              <div className="guide__cols">
-                <div>
-                  <h3>Ekspertiz neden şart?</h3>
-                  <p>
-                    İkinci el bir aracın ilanda görünen hâli ile gerçek durumu çoğu zaman aynı değildir. Lokal boya, değişen parça,
-                    şasi onarımı ya da silinmiş arıza kayıtları dışarıdan fark edilmez. Kumluca oto ekspertiz hizmetimiz, bu
-                    belirsizliği cihazlı ölçümlerle ortadan kaldırır ve size satın alma kararınızı verebileceğiniz belgeli bir rapor sunar.
-                  </p>
-                  <h3>Raporda nelere bakmalısınız?</h3>
-                  <p>
-                    Önce kaporta-boya şemasına bakın: hangi panelin orijinal, hangisinin boyalı ya da değişen olduğunu görürsünüz.
-                    Ardından dyno sonucundaki beygir ve tork değerini fabrika değeriyle karşılaştırın. Fren dengesi, süspansiyon
-                    verimi ve OBD arıza kodları ise aracın yakın gelecekte çıkarabileceği masrafları gösterir.
-                  </p>
-                </div>
-                <div>
-                  <h3>Ekspertize gelmeden önce</h3>
-                  <p>
-                    Aracın ruhsatını yanınızda getirin, satıcıyla birlikte gelmeye çalışın ve randevu alarak bekleme süresini sıfırlayın.
-                    Ekspertiz ortalama 45 dakika ile 1 saat sürer; bu sürede uzmanımız sorularınızı yanıtlar.
-                  </p>
-                  <h3>Batı Antalya&apos;nın ekspertiz noktası</h3>
-                  <p>
-                    Bayimiz Kumluca merkezde, Ahmet Ali Ağa Bulvarı üzerindedir. Finike oto ekspertiz, Demre oto ekspertiz ya da
-                    Mavikent&apos;te araç alırken ekspertiz arayanlar için en yakın Dynobil noktasıyız.
-                  </p>
-                </div>
-              </div>
-            </article>
           </div>
         </section>
 
-        {/* =================== GALERİ =================== */}
-        <section className="section" id="galeri" aria-labelledby="gal-title">
-          <div className="wrap">
-            <header className="section-head section-head--split">
-              <div>
-                <p className="eyebrow" data-reveal><span className="pulse-dot" /> Galeri</p>
-                <h2 id="gal-title" className="h2" data-reveal>Kumluca bayimizden <em className="grad">kareler</em></h2>
+        {/* ================= KARŞILAŞTIRMA ================= */}
+        <section className="section" aria-labelledby="cmp-title">
+          <div className="wrap compare-wrap">
+            <SectionHead
+              id="cmp-title"
+              kicker="Neden ekspertiz?"
+              title={<>Ekspertizli alım ile <em>ekspertizsiz alım</em> arasındaki fark</>}
+              lead="İlanda görünen hâl ile aracın gerçek durumu çoğu zaman aynı değildir. Ekspertiz, bu farkı satın almadan önce görmenizi sağlar."
+            />
+            <div className="ctable" role="table" aria-label="Ekspertizsiz ve Dynobil ekspertizli alım karşılaştırması" data-reveal>
+              <div className="ctable__row ctable__row--head" role="row">
+                <span role="columnheader">Kontrol</span>
+                <span role="columnheader">Ekspertizsiz</span>
+                <span role="columnheader">Dynobil Kumluca ile</span>
               </div>
-              <a className="link-arrow" href={site.instagram} target="_blank" rel="noopener" data-reveal>
-                <InstagramIcon className="i" /> Instagram&apos;da takip edin <ArrowIcon className="i" />
-              </a>
-            </header>
+              {comparison.map((c) => (
+                <div className="ctable__row" role="row" key={c.k}>
+                  <span role="cell">{c.k}</span>
+                  <span role="cell" className="ctable__no"><CrossIcon className="i" />{c.without}</span>
+                  <span role="cell" className="ctable__yes"><CheckIcon className="i" />{c.with}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= GALERİ ================= */}
+        <section className="section section--tint" id="galeri" aria-labelledby="gal-title">
+          <div className="wrap">
+            <div className="shead-row">
+              <SectionHead id="gal-title" kicker="Galeri" title={<>Tesisimizden <em>kareler</em></>} lead="Kumluca bayimizin dış cephesi, ekspertiz salonu ve test hattından görüntüler." />
+              <a className="btn btn--outline" href={site.instagram} target="_blank" rel="noopener" data-reveal><InstagramIcon className="i" /> Instagram</a>
+            </div>
             <Gallery />
           </div>
         </section>
 
-        {/* =================== YORUMLAR =================== */}
-        <section className="section section--alt" id="yorumlar" aria-labelledby="rev-title">
-          <div className="wrap">
-            <header className="section-head section-head--split">
-              <div>
-                <p className="eyebrow" data-reveal><span className="pulse-dot" /> Müşteri yorumları</p>
-                <h2 id="rev-title" className="h2" data-reveal>Google&apos;da <em className="grad">4,9 / 5</em></h2>
+        {/* ================= YORUMLAR ================= */}
+        <section className="section" id="yorumlar" aria-labelledby="rev-title">
+          <div className="wrap reviews-wrap">
+            <div className="rating" data-reveal>
+              <p className="kicker">Müşteri yorumları</p>
+              <h2 id="rev-title" className="shead__title">Müşterilerimiz ne diyor?</h2>
+              <div className="rating__score">
+                <b>{site.rating.value}</b>
+                <div>
+                  <span className="hero__stars" aria-hidden="true">{Array.from({ length: 5 }).map((_, i) => <StarIcon key={i} className="star" />)}</span>
+                  <small>Google&apos;da {site.rating.count} yorum</small>
+                </div>
               </div>
-              <a className="link-arrow" href={site.mapsUrl} target="_blank" rel="noopener" data-reveal>
-                Tüm {site.rating.count} yorumu Google&apos;da okuyun <ArrowIcon className="i" />
-              </a>
-            </header>
-          </div>
-          <div className="reviews" data-reveal>
-            <div className="reviews__track">
-              {[...reviews, ...reviews, ...reviews, ...reviews].map((r, i) => (
-                <blockquote className="review" key={i} aria-hidden={i >= reviews.length}>
-                  <i className="stars">★★★★★</i>
-                  <p>“{r.text}”</p>
-                  <footer>
-                    <span className="review__avatar">{r.who[0]}</span>
-                    <span><b>{r.who}</b><small>Google yorumu</small></span>
-                  </footer>
+              <a className="link" href={site.mapsUrl} target="_blank" rel="noopener">Tüm yorumları Google&apos;da görüntüleyin <ArrowIcon className="i" /></a>
+            </div>
+            <div className="reviews">
+              {reviews.map((r) => (
+                <blockquote className="review" key={r.who} data-reveal>
+                  <span className="hero__stars" aria-hidden="true">{Array.from({ length: 5 }).map((_, i) => <StarIcon key={i} className="star" />)}</span>
+                  <p>{r.text}</p>
+                  <footer><span className="review__avatar">{r.who[0]}</span><span><b>{r.who}</b><small>Google yorumu</small></span></footer>
                 </blockquote>
               ))}
             </div>
           </div>
         </section>
 
-        {/* =================== BÖLGELER =================== */}
-        <section className="section" id="bolgeler" aria-labelledby="area-title">
-          <div className="wrap areas">
-            <div>
-              <p className="eyebrow" data-reveal><span className="pulse-dot" /> Hizmet bölgelerimiz</p>
-              <h2 id="area-title" className="h2" data-reveal>Kumluca ve çevresinin <em className="grad">ekspertiz noktası</em></h2>
-              <p className="lead" data-reveal>
-                Kumluca merkezdeki bayimize Batı Antalya&apos;nın her yerinden kolayca ulaşabilirsiniz. Araç nerede olursa olsun,
-                getirin; aynı gün raporlayalım.
-              </p>
-            </div>
-            <ul className="areas__list">
-              {site.areas.map((a, i) => (
-                <li key={a} data-reveal className={i === 0 ? "is-main" : ""}>
-                  <PinIcon className="i" />
-                  {a}
-                </li>
-              ))}
-            </ul>
+        {/* ================= REHBER (SEO içerik) ================= */}
+        <section className="section section--tint" aria-labelledby="guide-title">
+          <div className="wrap guide">
+            <figure className="guide__img" data-reveal="image">
+              <Image src={photos.under.src} alt={photos.under.alt} fill sizes="(max-width: 1000px) 92vw, 34vw" />
+            </figure>
+            <article className="guide__body">
+              <p className="kicker" data-reveal>Rehber</p>
+              <h2 id="guide-title" className="shead__title" data-reveal>Kumluca&apos;da ikinci el araç alırken ekspertiz rehberi</h2>
+              <div className="guide__cols">
+                <div data-reveal>
+                  <h3>Ekspertiz neden gereklidir?</h3>
+                  <p>İkinci el bir aracın ilanda görünen hâli ile gerçek durumu çoğu zaman aynı değildir. Lokal boya, değişen parça, şasi onarımı ya da silinmiş arıza kayıtları dışarıdan fark edilmez. Kumluca oto ekspertiz hizmetimiz bu belirsizliği cihazlı ölçümlerle ortadan kaldırır.</p>
+                  <h3>Raporda nelere bakmalısınız?</h3>
+                  <p>Önce kaporta-boya şemasını inceleyin; ardından dinamometre sonucundaki güç ve tork değerini fabrika değeriyle karşılaştırın. Fren dengesi, süspansiyon verimi ve beyin arıza kodları, aracın yakın gelecekte çıkarabileceği masrafları gösterir.</p>
+                </div>
+                <div data-reveal>
+                  <h3>Ekspertize gelmeden önce</h3>
+                  <p>Aracın ruhsatını yanınızda getirin, mümkünse satıcıyla birlikte gelin ve randevu alarak bekleme süresini ortadan kaldırın. Ekspertiz ortalama 45 dakika ile 1 saat sürer.</p>
+                  <h3>Batı Antalya&apos;nın ekspertiz noktası</h3>
+                  <p>Bayimiz Kumluca merkezde, Ahmet Ali Ağa Bulvarı üzerindedir. Finike, Demre, Mavikent, Beykonak ve Adrasan&apos;dan araç alanlar için en yakın Dynobil ekspertiz noktasıyız.</p>
+                </div>
+              </div>
+              <ul className="areas" aria-label="Hizmet bölgeleri">
+                {site.areas.map((a) => <li key={a}><PinIcon className="i" />{a}</li>)}
+              </ul>
+            </article>
           </div>
         </section>
 
-        {/* =================== SSS =================== */}
-        <section className="section section--alt" id="sss" aria-labelledby="faq-title">
+        {/* ================= SSS ================= */}
+        <section className="section" id="sss" aria-labelledby="faq-title">
           <div className="wrap faq-wrap">
-            <header className="section-head">
-              <p className="eyebrow" data-reveal><span className="pulse-dot" /> Sıkça sorulan sorular</p>
-              <h2 id="faq-title" className="h2" data-reveal>Kumluca oto ekspertiz hakkında <em className="grad">merak edilenler</em></h2>
-              <p className="lead" data-reveal>Cevabını bulamadığınız bir soru mu var? Bir telefon uzağınızdayız.</p>
-              <a className="btn btn--primary" href={tel} data-reveal data-magnetic><PhoneIcon className="i" /> {site.phone}</a>
-            </header>
+            <div className="faq-side">
+              <SectionHead id="faq-title" kicker="Sıkça sorulan sorular" title={<>Kumluca oto ekspertiz hakkında <em>merak edilenler</em></>} />
+              <div className="faq-help" data-reveal>
+                <p>Sorunuzun cevabını bulamadınız mı?</p>
+                <a className="btn btn--primary" href={tel}><PhoneIcon className="i" /> {site.phone}</a>
+              </div>
+            </div>
             <div className="faq">
               {faqs.map((f, i) => (
                 <details key={f.q} data-reveal open={i === 0}>
-                  <summary>
-                    <span className="faq__no">{String(i + 1).padStart(2, "0")}</span>
-                    {f.q}
-                    <i aria-hidden="true" />
-                  </summary>
+                  <summary>{f.q}<i aria-hidden="true" /></summary>
                   <div className="faq__a"><p>{f.a}</p></div>
                 </details>
               ))}
@@ -434,119 +400,97 @@ export default function Home() {
           </div>
         </section>
 
-        {/* =================== CTA BANDI =================== */}
-        <section className="cta" aria-label="Randevu çağrısı">
-          <div className="cta__bg" aria-hidden="true"><Mark className="cta__mark" /></div>
-          <div className="wrap cta__inner">
-            <h2 className="cta__title" data-reveal>
-              Almadan önce,<br />Dynobil&apos;e uğrayın.
-            </h2>
-            <div className="cta__side" data-reveal>
-              <p>Randevunuzu şimdi alın, aracı getirin, ortalama 45 dakikada raporunuz elinizde olsun.</p>
-              <div className="btn-row">
-                <a className="btn btn--dark btn--lg" href={tel} data-magnetic><PhoneIcon className="i" /> {site.phone}</a>
-                <a className="btn btn--outline-dark btn--lg" href={site.whatsapp} target="_blank" rel="noopener" data-magnetic>
-                  <WhatsAppIcon className="i" /> WhatsApp
+        {/* ================= İLETİŞİM ================= */}
+        <section className="section section--tint" id="iletisim" aria-labelledby="contact-title">
+          <div className="wrap">
+            <SectionHead id="contact-title" kicker="İletişim" title={<>Bize <em>ulaşın</em></>} lead="Randevu ve paket bilgisi için arayabilir, WhatsApp üzerinden yazabilir ya da doğrudan bayimize gelebilirsiniz." />
+            <div className="contact">
+              <div className="contact__cards">
+                <a className="ccard" href={site.directionsUrl} target="_blank" rel="noopener" data-reveal>
+                  <span className="ccard__icon"><PinIcon className="i" /></span>
+                  <span><small>Adres</small><b>{site.address.street}</b><em>{site.address.postalCode} {site.address.locality} / {site.address.region}</em></span>
+                  <ArrowIcon className="ccard__go" />
                 </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* =================== İLETİŞİM =================== */}
-        <section className="section" id="iletisim" aria-labelledby="contact-title">
-          <div className="wrap contact">
-            <div className="contact__info">
-              <p className="eyebrow" data-reveal><span className="pulse-dot" /> İletişim &amp; yol tarifi</p>
-              <h2 id="contact-title" className="h2" data-reveal>Kumluca merkezde, <em className="grad">bulvar üzerinde</em></h2>
-              <address className="contact__list">
-                <a className="citem" href={site.directionsUrl} target="_blank" rel="noopener" data-reveal data-spot>
-                  <PinIcon className="citem__i" />
-                  <span><b>Adres</b>{site.address.street}<br />{site.address.postalCode} {site.address.locality} / {site.address.region}</span>
-                  <ArrowIcon className="citem__go" />
+                <a className="ccard" href={tel} data-reveal>
+                  <span className="ccard__icon"><PhoneIcon className="i" /></span>
+                  <span><small>Telefon</small><b>{site.phone}</b><em>Randevu ve bilgi hattı</em></span>
+                  <ArrowIcon className="ccard__go" />
                 </a>
-                <a className="citem" href={tel} data-reveal data-spot>
-                  <PhoneIcon className="citem__i" />
-                  <span><b>Telefon</b>{site.phone}</span>
-                  <ArrowIcon className="citem__go" />
+                <a className="ccard" href={site.whatsapp} target="_blank" rel="noopener" data-reveal>
+                  <span className="ccard__icon"><WhatsAppIcon className="i" /></span>
+                  <span><small>WhatsApp</small><b>Mesaj gönderin</b><em>Hızlı randevu için</em></span>
+                  <ArrowIcon className="ccard__go" />
                 </a>
-                <a className="citem" href={site.whatsapp} target="_blank" rel="noopener" data-reveal data-spot>
-                  <WhatsAppIcon className="citem__i" />
-                  <span><b>WhatsApp</b>Hızlı randevu için yazın</span>
-                  <ArrowIcon className="citem__go" />
-                </a>
-                <div className="citem" data-reveal>
-                  <ClockIcon className="citem__i" />
-                  <span><b>Çalışma saatleri</b>{site.hours}<br />Pazar: Kapalı<OpenBadge /></span>
+                <div className="ccard" data-reveal>
+                  <span className="ccard__icon"><ClockIcon className="i" /></span>
+                  <span><small>Çalışma saatleri</small><b>{site.hours}</b><em>Pazar kapalı</em><OpenBadge /></span>
                 </div>
-              </address>
-            </div>
-            <div className="contact__map" data-reveal>
-              <iframe
-                title="Dynobil Kumluca Oto Ekspertiz harita konumu"
-                src={`https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&hl=tr&output=embed`}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-              <a className="btn btn--primary contact__dir" href={site.directionsUrl} target="_blank" rel="noopener">
-                Yol tarifi al <ArrowIcon className="i" />
-              </a>
+              </div>
+              <div className="contact__map" data-reveal>
+                <iframe
+                  title="Dynobil Kumluca Oto Ekspertiz harita konumu"
+                  src={`https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=17&hl=tr&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* =================== FOOTER =================== */}
+      {/* ================= FOOTER ================= */}
       <footer className="footer">
-        <div className="wrap footer__top">
+        <div className="wrap footer__grid">
           <div className="footer__brand">
-            <a href="#top" className="brand">
-              <Mark className="brand__mark" />
+            <a href="#top" className="brand brand--light">
+              <span className="brand__mark"><Mark /></span>
               <span className="brand__text"><b>DYNOBİL</b><small>Kumluca Oto Ekspertiz</small></span>
             </a>
-            <p>Kumluca oto ekspertiz hizmetinde Dynobil yetkili bayi. İkinci el araç alım-satımında tarafsız, cihazlı ve raporlu kontrol.</p>
+            <p>Dynobil Kumluca yetkili bayi. İkinci el araç alım-satımında tarafsız, cihazlı ve belgeli oto ekspertiz hizmeti.</p>
+            <div className="footer__social">
+              <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><InstagramIcon className="i" /></a>
+              <a href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp"><WhatsAppIcon className="i" /></a>
+              <a href={tel} aria-label="Telefon"><PhoneIcon className="i" /></a>
+            </div>
           </div>
           <nav aria-label="Alt menü">
-            <h3>Sayfa</h3>
+            <h3>Kurumsal</h3>
             <ul>
-              <li><a href="#ekspertiz">Canlı ekspertiz</a></li>
-              <li><a href="#hizmetler">Hizmetler</a></li>
-              <li><a href="#surec">Süreç</a></li>
+              <li><a href="#kurumsal">Hakkımızda</a></li>
+              <li><a href="#surec">Ekspertiz süreci</a></li>
               <li><a href="#galeri">Galeri</a></li>
-              <li><a href="#sss">SSS</a></li>
+              <li><a href="#yorumlar">Müşteri yorumları</a></li>
+              <li><a href="#sss">Sıkça sorulan sorular</a></li>
             </ul>
           </nav>
           <div>
             <h3>Hizmetler</h3>
-            <ul>{services.slice(0, 5).map((s) => <li key={s.title}>{s.title}</li>)}</ul>
+            <ul>{services.slice(0, 6).map((s) => <li key={s.title}><a href="#hizmetler">{s.title}</a></li>)}</ul>
           </div>
           <div>
             <h3>İletişim</h3>
-            <ul>
-              <li><a href={tel}>{site.phone}</a></li>
-              <li>{site.address.street}<br />{site.address.locality} / {site.address.region}</li>
-              <li>Pzt–Cmt 08:00–19:00</li>
-              <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+            <ul className="footer__contact">
+              <li><PinIcon className="i" /><span>{site.address.street}<br />{site.address.postalCode} {site.address.locality} / {site.address.region}</span></li>
+              <li><PhoneIcon className="i" /><a href={tel}>{site.phone}</a></li>
+              <li><ClockIcon className="i" /><span>{site.hours}<br />Pazar kapalı</span></li>
             </ul>
           </div>
         </div>
-        <div className="footer__giant" aria-hidden="true">KUMLUCA</div>
         <div className="wrap footer__bottom">
-          <small>© {new Date().getFullYear()} Dynobil Kumluca Oto Ekspertiz · Kumluca / Antalya</small>
-          <small>Dynobil markası Dynobil Oto Ekspertiz&apos;e aittir; bu site Kumluca yetkili bayisine aittir.</small>
+          <small>© {new Date().getFullYear()} Dynobil Kumluca Oto Ekspertiz. Tüm hakları saklıdır.</small>
+          <small>Dynobil markası Dynobil Oto Ekspertiz&apos;e aittir. Bu site Kumluca yetkili bayisine aittir.</small>
         </div>
       </footer>
 
-      {/* =================== HIZLI İLETİŞİM =================== */}
-      <div className="fab">
-        <a href={site.whatsapp} className="fab__btn fab__wa" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">
-          <WhatsAppIcon />
-        </a>
-        <a href={tel} className="fab__btn fab__call" aria-label="Hemen arayın">
-          <PhoneIcon />
-        </a>
-      </div>
+      {/* ================= MOBİL ALT ÇUBUK ================= */}
+      <nav className="mbar" aria-label="Hızlı iletişim">
+        <a href={tel}><PhoneIcon className="i" /> Ara</a>
+        <a href={site.whatsapp} target="_blank" rel="noopener"><WhatsAppIcon className="i" /> WhatsApp</a>
+        <a href={site.directionsUrl} target="_blank" rel="noopener"><PinIcon className="i" /> Yol Tarifi</a>
+      </nav>
+      <a className="wa-float" href={site.whatsapp} target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><WhatsAppIcon /></a>
     </>
   );
 }

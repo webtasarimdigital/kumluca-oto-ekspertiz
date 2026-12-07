@@ -11,8 +11,6 @@ export default function Gallery() {
 
   useEffect(() => {
     if (open === null) return;
-    const lenis = (window as unknown as { __lenis?: { stop(): void; start(): void } }).__lenis;
-    lenis?.stop();
     document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
@@ -23,33 +21,32 @@ export default function Gallery() {
     return () => {
       removeEventListener("keydown", onKey);
       document.documentElement.style.overflow = "";
-      lenis?.start();
     };
   }, [open, close, go]);
 
+  const cur = open !== null ? gallery[open] : null;
+
   return (
     <>
-      <div className="gallery">
-        {gallery.map((g, i) => (
-          <figure key={g.src} className={`gtile ${g.cls}`} data-reveal>
-            <button type="button" onClick={() => setOpen(i)} aria-label={`Fotoğrafı büyüt: ${g.alt}`} data-cursor>
-              <Image src={g.src} alt={g.alt} fill sizes="(max-width: 700px) 50vw, (max-width: 1100px) 50vw, 25vw" />
-              <span className="gtile__zoom" aria-hidden="true">+</span>
+      <div className="masonry">
+        {gallery.map((p, i) => (
+          <figure key={p.src} className="masonry__item" data-reveal>
+            <button type="button" onClick={() => setOpen(i)} aria-label={`Fotoğrafı büyüt: ${p.alt}`}>
+              <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw" />
+              <span className="masonry__cap">{p.alt}</span>
             </button>
           </figure>
         ))}
       </div>
 
-      {open !== null && (
+      {cur && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label="Fotoğraf görüntüleyici" onClick={close}>
           <figure className="lightbox__fig" onClick={(e) => e.stopPropagation()}>
-            <Image src={gallery[open].src} alt={gallery[open].alt} fill sizes="92vw" priority />
+            <Image src={cur.src} alt={cur.alt} fill sizes="90vw" priority />
           </figure>
-          <figcaption className="lightbox__cap">
-            {gallery[open].alt} <span>{open + 1} / {gallery.length}</span>
-          </figcaption>
-          <button className="lightbox__btn lightbox__prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Önceki">‹</button>
-          <button className="lightbox__btn lightbox__next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Sonraki">›</button>
+          <p className="lightbox__cap">{cur.alt} <span>{(open ?? 0) + 1} / {gallery.length}</span></p>
+          <button className="lightbox__btn lightbox__prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Önceki fotoğraf">‹</button>
+          <button className="lightbox__btn lightbox__next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Sonraki fotoğraf">›</button>
           <button className="lightbox__close" onClick={close} aria-label="Kapat">✕</button>
         </div>
       )}
