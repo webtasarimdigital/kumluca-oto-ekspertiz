@@ -1,34 +1,13 @@
 // Tüm işletme bilgileri ve içerik tek yerde. Değişiklik olursa sadece burayı güncelleyin.
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kumluca-oto-ekspertiz.vercel.app";
 
-/* ------------------------------------------------------------------
-   Fotoğraflar — Dynobil Kumluca Google İşletme Profili'nden.
-   Kendi yüksek çözünürlüklü fotoğraflarınızı /public/img altına koyup
-   ilgili "src" değerini "/img/dosya-adi.jpg" yapabilirsiniz.
-   ------------------------------------------------------------------ */
-const g = (id: string, w = 1600) => `https://lh3.googleusercontent.com/gps-cs-s/${id}=w${w}`;
-
 export type Photo = { src: string; w: number; h: number; alt: string };
 
+/** Güncel firma fotoğrafları (/public/img). Yeni fotoğraf eklemek için dosyayı oraya koyup buraya ekleyin. */
 export const photos = {
-  // Güncel çekimler (firma tarafından iletildi, /public/img)
   facade: { src: "/img/kumluca-oto-ekspertiz-dynobil-bayi-cephe.jpg", w: 2048, h: 1536, alt: "Dynobil Kumluca Oto Ekspertiz güvenilir ekspertiz noktası bina cephesi ve araç girişi" },
   salon: { src: "/img/kumluca-oto-ekspertiz-dynobil-salon.jpg", w: 2048, h: 1536, alt: "Dynobil Kumluca ekspertiz salonu, lift ve fren-süspansiyon test hattı" },
   salonLine: { src: "/img/kumluca-oto-ekspertiz-salonu-test-hatti.jpg", w: 2048, h: 1536, alt: "Kumluca oto ekspertiz salonunda dinamometre ve yanal kayma test hattı" },
-  storefront: { src: g("ANWiy9QqsoDWiaY6HQrMG0iCgSlz5JnaW4d9evSqsMzah7FzWuTVmyoPRqUA-6xyiGALFAloSSFCEZM_seCSiNM5-zFXJ-TsIGFs66JibtlZ6rUt_dxT9jo7elU4YEYOvcdhezoSe8XVjA", 1800), w: 2250, h: 4000, alt: "Dynobil Kumluca Oto Ekspertiz bayi binası ve giriş cephesi" },
-  building: { src: g("ANWiy9R0U88idtfuKaiLlUddmtj8SMOQjKyGXRKD6VZmbDOLuiTeC97hf43y-UAwlst7tDHqZtB959XOn5JClpRnEC2yQOGafplsKJOhsbmHS7rgRQu73UJGUWoV1SQBgEM4mnf4Unxf"), w: 1024, h: 768, alt: "Kumluca Ahmet Ali Ağa Bulvarı üzerindeki Dynobil oto ekspertiz binası" },
-  front: { src: g("ANWiy9QQ1UtZHxqpJaf1y5guuP2Fe7yRqLhJcp9Fjh6CcPyOf1ZT_hukP60P2_yRXfQlsE1HQOScZoOoT3fBZ06TTwSAXZ25E6u_E89v4xR16JeLxiGk54iYa5FtNUr3QUFjVkTUZ6Yt1Q"), w: 768, h: 1024, alt: "Dynobil Kumluca tabelası ve araç kabul girişi" },
-  exterior: { src: g("ANWiy9RE6446DRiRYIpn-o5Mdk_ZuDcu5N6moeP5fIK0gsswFJelb0HM6ybLIJYLo0TIYa6yV7dkoOWdlRmkBjOjKLTF0gLX3WOPAlf1vPZWf2FPCxk54id5D5fCYy0krgXvTDXPiHZc"), w: 1024, h: 768, alt: "Ekspertiz için bekleyen araç, Dynobil Kumluca dış cephe" },
-  entranceNight: { src: g("ANWiy9T6CGQCE8sEd7etwgu9ayznPd7eY3J4i9a4krJI2jYKpDOHaQIdCs13cU0QfroqDBcaNdQbmGZTjl8kG3oLQ_LwSU-dnH3-uDE76SAVFV7_E97MV7DhS6gGPn47dwid4ARo_o-H", 1400), w: 1242, h: 2208, alt: "Dynobil Kumluca ekspertiz girişi, akşam görünümü" },
-  signNight: { src: g("ANWiy9SB9jTxtEBo3zye6ewQ42_VbR0JQPSJIrJLgg-K4HSgjAWM4hADG0MbJIc77Q4rOYLjeupWg5FvGdMaZpoeYfeCgFd8R7WG3ewmuYahlkzqPYpeReTtQDY6dEzFf_geOsjXLn9Q"), w: 1536, h: 2048, alt: "Dynobil güvenilir ekspertiz noktası ışıklı tabelası, Kumluca" },
-  hall: { src: g("ANWiy9QMtn8Q0f9TwNdJks97BluzNLKLoz90lAxOm0a80L4VY53gYwQsDKlv1JEl1Ncvd2z6EA93T_8UMJctdi1MBVcGlff-jiTBij7Z4F9kQkGs55gr3IiAL2fXdL-9owLXMCLsbjVue0sFtYIv"), w: 1115, h: 1075, alt: "Dynobil Kumluca ekspertiz salonu ve dinamometre test hattı" },
-  lane: { src: g("ANWiy9TsL6YRnSY5MTj_UgoNuC9etjJcRQ6XAWlwpwGhMKs5359sKEOa0UESP4cqOf3e26bEDD_ZVEWaJjJU8yeGLL_nNmtUO-5M6QmVumgCOmTP2fLDPQv0OJytMfoEv9bcFlHIbIFF"), w: 1024, h: 768, alt: "Ekspertiz test hattı ve araç giriş rampası" },
-  plate: { src: g("ANWiy9Sw8603gxXAPZp1PgQXSlVJnAgVm2H2eDX9X-VNX-hBHISZpElIIKUpptYHqLXxg6MKK-dPEGifPlt-Mj4uwBQWa6W02DcIZ_g1NN7vQr5UGPU2CuNb35vRzuEF7kwAtiliBlqP"), w: 768, h: 1024, alt: "Yanal kayma test plakası ve ekspertiz hattı" },
-  rollers: { src: g("ANWiy9RwRWTPZ7ZzvSdpTMP0GlXJ3faQY1Pl66-3N6ToRDyeAmWHLQRPx0tWQPB-S6rT2PWUV25Qan-jDakJE9N1KQFgkzTZdZIHkKca1Qc6AHY6tz999OEPEPlFtmy6Mri_Qs5hGqrCWQ"), w: 1024, h: 768, alt: "Fren ve süspansiyon test platformları" },
-  rollers2: { src: g("ANWiy9T4oKkDzyJPYzbi5mpGMVqc7Tk2K_txFbvgbIgtubWB2mPmKr-fRFCwSfuL9af9BMARH_sMOCpaaMV0Cm0iXT4feZRB2aDw02NEPoDEjf-DaVbPqC1ZNwfeBD22q7UCMqXXD7Jx"), w: 768, h: 1024, alt: "Süspansiyon ve fren test cihazı merdaneleri" },
-  car: { src: g("ANWiy9TU6pLxUDJ6XaQj7HJXxqg9EslUOolJgLlf84IU7nZeh9_IiKY1CIX7-_l5mngfIrVqyu-N8m5W8YafBZs4htFqEVWSIsSmxm7THx0h50-LEDybrQ_PuFKyqWXjK4uGkU7bfJdC9kBXqVU"), w: 1170, h: 848, alt: "Kaporta ve boya kontrolü yapılan beyaz otomobil" },
-  software: { src: g("ANWiy9Q-ehyNgzGcuquNf5Bs5RlDRphSRmO1qmToIfvpObN604AJWNNQambeSEoTRDDVZlVUiE2Z1lcvYq0DFP63kpOkpSsT7sYIxuCjl-e3oXR3OPV_b7nPsA9uqDWv5stjOg9oQoDa", 1400), w: 2160, h: 3840, alt: "Dynobil ekspertiz yazılımı ile test sonuçlarının raporlanması" },
-  under: { src: g("ANWiy9QPcRDWdxXzlr8yAKOBKBp8eqiRtw77xCU4swuPCo7sZXouZ6oT9l_ObAPxjPHSjNmlExVqL6s1vrjRThZ3-QUNuJ6sRlFNTfq7mpLbkyQ96anzU3LhQkj20nirBRe8JByxbMWcUg"), w: 846, h: 1504, alt: "Lift üzerinde alt takım, aks ve körük kontrolü" },
 } satisfies Record<string, Photo>;
 
 export const site = {
@@ -55,15 +34,15 @@ export const site = {
 };
 
 /** Ana hizmetler (fotoğraflı) */
-export const services: { title: string; text: string; photo: Photo }[] = [
-  { title: "Dinamometre Performans Testi", text: "Aracın beygir gücü, torku ve yürüyen aksamı dinamometre üzerinde gerçek yol yükünde ölçülür; fabrika değerinden sapmalar raporlanır.", photo: photos.salonLine },
-  { title: "Kaporta & Boya Kontrolü", text: "Her panelde mikron ölçümü yapılır; orijinal, lokal boyalı, boyalı ve değişen parçalar şema üzerinde tek tek gösterilir.", photo: photos.car },
-  { title: "Beyin (OBD) Kontrolü", text: "Motor beyni ve elektronik ünitelerdeki kayıtlı ya da silinmiş arıza kodları cihazla okunur, sistem hataları tespit edilir.", photo: photos.software },
-  { title: "Fren Kontrolü", text: "Ön ve arka akslarda fren kuvveti, sağ-sol dengesi ve el freni verimi test cihazında ölçülerek güvenlik durumu belirlenir.", photo: photos.rollers },
-  { title: "Süspansiyon Testi", text: "Amortisör ve yay sistemlerinin verimi ölçülür; konfor ve yol tutuşunu etkileyen sorunlar ortaya çıkarılır.", photo: photos.rollers2 },
-  { title: "Yanal Kayma Testi", text: "Araç düz hatta ilerlerken sağa-sola ne kadar saptığı ölçülür; rot-balans ve şasi kaynaklı sorunlar tespit edilir.", photo: photos.plate },
-  { title: "Alt Takım & Lift Kontrolü", text: "Araç liftle kaldırılır; şasi, travers, aks, körük, egzoz, yağ kaçağı ve darbe izleri uzman gözüyle incelenir.", photo: photos.under },
-  { title: "Detaylı Ekspertiz Raporu", text: "Tüm test sonuçları yazılı ve görsel olarak raporlanır; uzmanımız raporu alıcı ve satıcıya tarafsızca açıklar.", photo: photos.lane },
+export const services: { title: string; text: string; icon: string }[] = [
+  { title: "Dinamometre Performans Testi", text: "Aracın beygir gücü, torku ve yürüyen aksamı dinamometre üzerinde gerçek yol yükünde ölçülür; fabrika değerinden sapmalar raporlanır.", icon: "dyno" },
+  { title: "Kaporta & Boya Kontrolü", text: "Her panelde mikron ölçümü yapılır; orijinal, lokal boyalı, boyalı ve değişen parçalar şema üzerinde tek tek gösterilir.", icon: "body" },
+  { title: "Beyin (OBD) Kontrolü", text: "Motor beyni ve elektronik ünitelerdeki kayıtlı ya da silinmiş arıza kodları cihazla okunur, sistem hataları tespit edilir.", icon: "obd" },
+  { title: "Fren Kontrolü", text: "Ön ve arka akslarda fren kuvveti, sağ-sol dengesi ve el freni verimi test cihazında ölçülerek güvenlik durumu belirlenir.", icon: "brake" },
+  { title: "Süspansiyon Testi", text: "Amortisör ve yay sistemlerinin verimi ölçülür; konfor ve yol tutuşunu etkileyen sorunlar ortaya çıkarılır.", icon: "suspension" },
+  { title: "Yanal Kayma Testi", text: "Araç düz hatta ilerlerken sağa-sola ne kadar saptığı ölçülür; rot-balans ve şasi kaynaklı sorunlar tespit edilir.", icon: "lateral" },
+  { title: "Alt Takım & Lift Kontrolü", text: "Araç liftle kaldırılır; şasi, travers, aks, körük, egzoz, yağ kaçağı ve darbe izleri uzman gözüyle incelenir.", icon: "lift" },
+  { title: "Detaylı Ekspertiz Raporu", text: "Tüm test sonuçları yazılı ve görsel olarak raporlanır; uzmanımız raporu alıcı ve satıcıya tarafsızca açıklar.", icon: "report" },
 ];
 
 /** Ek hizmetler (Dynobil Kumluca paylaşımlarından) */
@@ -111,8 +90,4 @@ export const faqs = [
   { q: "Finike ve Demre'den gelen araçlara hizmet veriyor musunuz?", a: "Evet. Finike, Demre, Mavikent, Beykonak, Adrasan ve çevresinden gelen tüm araçlara Kumluca bayimizde ekspertiz hizmeti veriyoruz." },
 ];
 
-export const gallery: Photo[] = [
-  photos.facade, photos.salon, photos.salonLine,
-  photos.building, photos.hall, photos.signNight, photos.rollers, photos.lane, photos.front,
-  photos.car, photos.entranceNight, photos.under, photos.exterior, photos.plate, photos.rollers2,
-];
+export const gallery: Photo[] = [photos.facade, photos.salon, photos.salonLine];

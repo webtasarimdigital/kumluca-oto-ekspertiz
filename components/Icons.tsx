@@ -64,6 +64,10 @@ export const ServiceIcon = ({ name }: { name: string }) => {
       return (<svg viewBox="0 0 48 48" {...common}><path d="M10 22l4-7h20l4 7v5H10z" /><path d="M14 27v13M34 27v13M8 40h32" /><path d="M20 33h8" /></svg>);
     case "brake":
       return (<svg viewBox="0 0 48 48" {...common}><circle cx="24" cy="24" r="15" /><circle cx="24" cy="24" r="5" /><path d="M24 9v4M24 35v4M9 24h4M35 24h4" /><path d="M34 12a15 15 0 0 1 3 4" /></svg>);
+    case "suspension":
+      return (<svg viewBox="0 0 48 48" {...common}><path d="M24 4v6M24 38v6" /><path d="M17 10h14M17 38h14" /><path d="M18 14l12 4-12 4 12 4-12 4 12 4" /></svg>);
+    case "lateral":
+      return (<svg viewBox="0 0 48 48" {...common}><path d="M24 6v36" strokeDasharray="3 4" /><path d="M10 18l-6 6 6 6M38 18l6 6-6 6M4 24h12M32 24h12" /></svg>);
     case "obd":
       return (<svg viewBox="0 0 48 48" {...common}><rect x="7" y="11" width="34" height="22" rx="4" /><path d="M17 39h14M24 33v6M13 25l5-5 4 4 8-8" /></svg>);
     default:

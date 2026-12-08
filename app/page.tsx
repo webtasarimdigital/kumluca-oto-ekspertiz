@@ -9,7 +9,7 @@ import OpenBadge from "@/components/OpenBadge";
 import QuickBar from "@/components/QuickBar";
 import {
   ArrowIcon, AwardIcon, CheckIcon, ClockIcon, CrossIcon, DocIcon, DropIcon, GaugeIcon, GlobeIcon,
-  InstagramIcon, Mark, PhoneIcon, PinIcon, ShieldIcon, StarIcon, TimerIcon, UvIcon, WhatsAppIcon,
+  InstagramIcon, Mark, PhoneIcon, PinIcon, ServiceIcon, ShieldIcon, StarIcon, TimerIcon, UvIcon, WhatsAppIcon,
 } from "@/components/Icons";
 
 /* ---------- Yapılandırılmış veri (yerel SEO + zengin sonuçlar) ---------- */
@@ -119,7 +119,7 @@ export default function Home() {
                 <Image src={photos.facade.src} alt={photos.facade.alt} fill priority sizes="(max-width: 1000px) 92vw, 40vw" />
               </figure>
               <figure className="hero__sub">
-                <Image src={photos.salon.src} alt={photos.salon.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
+                <Image src={photos.salonLine.src} alt={photos.salonLine.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
               </figure>
               <div className="hero__card">
                 <ClockIcon className="i" />
@@ -158,7 +158,7 @@ export default function Home() {
                 <Image src={photos.salon.src} alt={photos.salon.alt} fill sizes="(max-width: 1000px) 92vw, 34vw" />
               </figure>
               <figure className="about__b" data-reveal="image">
-                <Image src={photos.signNight.src} alt={photos.signNight.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
+                <Image src={photos.facade.src} alt={photos.facade.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
               </figure>
               <div className="about__stamp" data-reveal>
                 <b><span data-count="250">0</span>+</b>
@@ -227,10 +227,10 @@ export default function Home() {
             <div className="services">
               {services.map((s, i) => (
                 <article className="service" key={s.title} data-reveal>
-                  <figure className="service__img">
-                    <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 23vw" />
+                  <div className="service__head">
+                    <span className="service__icon"><ServiceIcon name={s.icon} /></span>
                     <span className="service__no">{String(i + 1).padStart(2, "0")}</span>
-                  </figure>
+                  </div>
                   <div className="service__body">
                     <h3>{s.title}</h3>
                     <p>{s.text}</p>
@@ -274,7 +274,7 @@ export default function Home() {
 
         {/* ================= FOTOĞRAF BANDI ================= */}
         <section className="band" aria-label="Randevu çağrısı">
-          <Image src={photos.rollers.src} alt="" fill sizes="100vw" className="band__img" />
+          <Image src={photos.salon.src} alt="" fill sizes="100vw" className="band__img" />
           <div className="band__shade" />
           <div className="wrap band__inner">
             <div data-reveal>
@@ -318,7 +318,7 @@ export default function Home() {
         <section className="section section--tint" id="galeri" aria-labelledby="gal-title">
           <div className="wrap">
             <div className="shead-row">
-              <SectionHead id="gal-title" kicker="Galeri" title={<>Tesisimizden <em>kareler</em></>} lead="Kumluca bayimizin dış cephesi, ekspertiz salonu ve test hattından görüntüler." />
+              <SectionHead id="gal-title" kicker="Galeri" title={<>Tesisimizden <em>kareler</em></>} lead="Kumluca bayimizin dış cephesi ve ekspertiz salonundan güncel görüntüler." />
               <a className="btn btn--outline" href={site.instagram} target="_blank" rel="noopener" data-reveal><InstagramIcon className="i" /> Instagram</a>
             </div>
             <Gallery />
@@ -356,7 +356,7 @@ export default function Home() {
         <section className="section section--tint" aria-labelledby="guide-title">
           <div className="wrap guide">
             <figure className="guide__img" data-reveal="image">
-              <Image src={photos.under.src} alt={photos.under.alt} fill sizes="(max-width: 1000px) 92vw, 34vw" />
+              <Image src={photos.salonLine.src} alt={photos.salonLine.alt} fill sizes="(max-width: 1000px) 92vw, 34vw" />
             </figure>
             <article className="guide__body">
               <p className="kicker" data-reveal>Rehber</p>

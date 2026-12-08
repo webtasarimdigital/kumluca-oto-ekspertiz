@@ -32,7 +32,7 @@ export default function Gallery() {
         {gallery.map((p, i) => (
           <figure key={p.src} className="masonry__item" data-reveal>
             <button type="button" onClick={() => setOpen(i)} aria-label={`Fotoğrafı büyüt: ${p.alt}`}>
-              <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw" />
+              <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 640px) 92vw, 60vw" />
               <span className="masonry__cap">{p.alt}</span>
             </button>
           </figure>

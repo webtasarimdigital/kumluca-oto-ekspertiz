@@ -61,7 +61,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* JS açıksa animasyon başlangıç durumları uygulanır; JS kapalıysa içerik hep görünür */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <link rel="preconnect" href="https://lh3.googleusercontent.com" crossOrigin="" />
       </head>
       <body>{children}</body>
     </html>
