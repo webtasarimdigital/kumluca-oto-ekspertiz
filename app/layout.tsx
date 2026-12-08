@@ -60,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="tr" suppressHydrationWarning>
       <head>
         {/* JS açıksa animasyon başlangıç durumları uygulanır; JS kapalıysa içerik hep görünür */}
+        <link rel="preconnect" href="https://lh3.googleusercontent.com" crossOrigin="" />
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>{children}</body>

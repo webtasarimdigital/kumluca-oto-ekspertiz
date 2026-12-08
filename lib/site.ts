@@ -10,6 +10,18 @@ export const photos = {
   salonLine: { src: "/img/kumluca-oto-ekspertiz-salonu-test-hatti.jpg", w: 2048, h: 1536, alt: "Kumluca oto ekspertiz salonunda dinamometre ve yanal kayma test hattı" },
 } satisfies Record<string, Photo>;
 
+/** Hizmet kartlarındaki küçük görseller (Google İşletme Profili'nden) */
+const g = (id: string, w = 1600) => `https://lh3.googleusercontent.com/gps-cs-s/${id}=w${w}`;
+const cardPhotos = {
+  hall: { src: g("ANWiy9QMtn8Q0f9TwNdJks97BluzNLKLoz90lAxOm0a80L4VY53gYwQsDKlv1JEl1Ncvd2z6EA93T_8UMJctdi1MBVcGlff-jiTBij7Z4F9kQkGs55gr3IiAL2fXdL-9owLXMCLsbjVue0sFtYIv"), w: 1115, h: 1075, alt: "Dynobil Kumluca ekspertiz salonu ve dinamometre test hattı" },
+  car: { src: g("ANWiy9TU6pLxUDJ6XaQj7HJXxqg9EslUOolJgLlf84IU7nZeh9_IiKY1CIX7-_l5mngfIrVqyu-N8m5W8YafBZs4htFqEVWSIsSmxm7THx0h50-LEDybrQ_PuFKyqWXjK4uGkU7bfJdC9kBXqVU"), w: 1170, h: 848, alt: "Kaporta ve boya kontrolü yapılan beyaz otomobil" },
+  software: { src: g("ANWiy9Q-ehyNgzGcuquNf5Bs5RlDRphSRmO1qmToIfvpObN604AJWNNQambeSEoTRDDVZlVUiE2Z1lcvYq0DFP63kpOkpSsT7sYIxuCjl-e3oXR3OPV_b7nPsA9uqDWv5stjOg9oQoDa", 1400), w: 2160, h: 3840, alt: "Dynobil ekspertiz yazılımı ile test sonuçlarının raporlanması" },
+  rollers: { src: g("ANWiy9RwRWTPZ7ZzvSdpTMP0GlXJ3faQY1Pl66-3N6ToRDyeAmWHLQRPx0tWQPB-S6rT2PWUV25Qan-jDakJE9N1KQFgkzTZdZIHkKca1Qc6AHY6tz999OEPEPlFtmy6Mri_Qs5hGqrCWQ"), w: 1024, h: 768, alt: "Fren ve süspansiyon test platformları" },
+  rollers2: { src: g("ANWiy9T4oKkDzyJPYzbi5mpGMVqc7Tk2K_txFbvgbIgtubWB2mPmKr-fRFCwSfuL9af9BMARH_sMOCpaaMV0Cm0iXT4feZRB2aDw02NEPoDEjf-DaVbPqC1ZNwfeBD22q7UCMqXXD7Jx"), w: 768, h: 1024, alt: "Süspansiyon ve fren test cihazı merdaneleri" },
+  plate: { src: g("ANWiy9Sw8603gxXAPZp1PgQXSlVJnAgVm2H2eDX9X-VNX-hBHISZpElIIKUpptYHqLXxg6MKK-dPEGifPlt-Mj4uwBQWa6W02DcIZ_g1NN7vQr5UGPU2CuNb35vRzuEF7kwAtiliBlqP"), w: 768, h: 1024, alt: "Yanal kayma test plakası ve ekspertiz hattı" },
+  under: { src: g("ANWiy9QPcRDWdxXzlr8yAKOBKBp8eqiRtw77xCU4swuPCo7sZXouZ6oT9l_ObAPxjPHSjNmlExVqL6s1vrjRThZ3-QUNuJ6sRlFNTfq7mpLbkyQ96anzU3LhQkj20nirBRe8JByxbMWcUg"), w: 846, h: 1504, alt: "Lift üzerinde alt takım, aks ve körük kontrolü" },
+} satisfies Record<string, Photo>;
+
 export const site = {
   name: "Dynobil Kumluca Oto Ekspertiz",
   shortName: "Kumluca Oto Ekspertiz",
@@ -34,15 +46,15 @@ export const site = {
 };
 
 /** Ana hizmetler (fotoğraflı) */
-export const services: { title: string; text: string; icon: string }[] = [
-  { title: "Dinamometre Performans Testi", text: "Aracın beygir gücü, torku ve yürüyen aksamı dinamometre üzerinde gerçek yol yükünde ölçülür; fabrika değerinden sapmalar raporlanır.", icon: "dyno" },
-  { title: "Kaporta & Boya Kontrolü", text: "Her panelde mikron ölçümü yapılır; orijinal, lokal boyalı, boyalı ve değişen parçalar şema üzerinde tek tek gösterilir.", icon: "body" },
-  { title: "Beyin (OBD) Kontrolü", text: "Motor beyni ve elektronik ünitelerdeki kayıtlı ya da silinmiş arıza kodları cihazla okunur, sistem hataları tespit edilir.", icon: "obd" },
-  { title: "Fren Kontrolü", text: "Ön ve arka akslarda fren kuvveti, sağ-sol dengesi ve el freni verimi test cihazında ölçülerek güvenlik durumu belirlenir.", icon: "brake" },
-  { title: "Süspansiyon Testi", text: "Amortisör ve yay sistemlerinin verimi ölçülür; konfor ve yol tutuşunu etkileyen sorunlar ortaya çıkarılır.", icon: "suspension" },
-  { title: "Yanal Kayma Testi", text: "Araç düz hatta ilerlerken sağa-sola ne kadar saptığı ölçülür; rot-balans ve şasi kaynaklı sorunlar tespit edilir.", icon: "lateral" },
-  { title: "Alt Takım & Lift Kontrolü", text: "Araç liftle kaldırılır; şasi, travers, aks, körük, egzoz, yağ kaçağı ve darbe izleri uzman gözüyle incelenir.", icon: "lift" },
-  { title: "Detaylı Ekspertiz Raporu", text: "Tüm test sonuçları yazılı ve görsel olarak raporlanır; uzmanımız raporu alıcı ve satıcıya tarafsızca açıklar.", icon: "report" },
+export const services: { title: string; text: string; photo: Photo }[] = [
+  { title: "Dinamometre Performans Testi", text: "Aracın beygir gücü, torku ve yürüyen aksamı dinamometre üzerinde gerçek yol yükünde ölçülür; fabrika değerinden sapmalar raporlanır.", photo: photos.salonLine },
+  { title: "Kaporta & Boya Kontrolü", text: "Her panelde mikron ölçümü yapılır; orijinal, lokal boyalı, boyalı ve değişen parçalar şema üzerinde tek tek gösterilir.", photo: cardPhotos.car },
+  { title: "Beyin (OBD) Kontrolü", text: "Motor beyni ve elektronik ünitelerdeki kayıtlı ya da silinmiş arıza kodları cihazla okunur, sistem hataları tespit edilir.", photo: cardPhotos.software },
+  { title: "Fren Kontrolü", text: "Ön ve arka akslarda fren kuvveti, sağ-sol dengesi ve el freni verimi test cihazında ölçülerek güvenlik durumu belirlenir.", photo: cardPhotos.rollers },
+  { title: "Süspansiyon Testi", text: "Amortisör ve yay sistemlerinin verimi ölçülür; konfor ve yol tutuşunu etkileyen sorunlar ortaya çıkarılır.", photo: cardPhotos.rollers2 },
+  { title: "Yanal Kayma Testi", text: "Araç düz hatta ilerlerken sağa-sola ne kadar saptığı ölçülür; rot-balans ve şasi kaynaklı sorunlar tespit edilir.", photo: cardPhotos.plate },
+  { title: "Alt Takım & Lift Kontrolü", text: "Araç liftle kaldırılır; şasi, travers, aks, körük, egzoz, yağ kaçağı ve darbe izleri uzman gözüyle incelenir.", photo: cardPhotos.under },
+  { title: "Detaylı Ekspertiz Raporu", text: "Tüm test sonuçları yazılı ve görsel olarak raporlanır; uzmanımız raporu alıcı ve satıcıya tarafsızca açıklar.", photo: photos.salon },
 ];
 
 /** Ek hizmetler (Dynobil Kumluca paylaşımlarından) */

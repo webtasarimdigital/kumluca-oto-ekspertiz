@@ -233,14 +233,12 @@ h3 { font-size: 1.12rem; font-weight: 700; }
 .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .service { display: flex; flex-direction: column; border-radius: var(--radius-lg); background: var(--white); border: 1px solid var(--line); overflow: hidden; transition: box-shadow 0.25s, transform 0.25s var(--ease); }
 .service:hover, .js .service[data-reveal].in:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
-.service { padding: 28px 26px 26px; position: relative; }
-.service::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
-.service:hover::after { transform: scaleX(1); }
-.service__head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
-.service__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 12px; background: var(--orange-l); color: var(--orange-d); transition: background-color 0.25s, color 0.25s; }
-.service__icon svg { width: 30px; height: 30px; }
-.service:hover .service__icon { background: var(--orange); color: #fff; }
-.service__no { font: 700 0.85rem/1 var(--display); letter-spacing: 0.06em; color: var(--line-2); }
+.service__img { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); }
+.service__img img { object-fit: cover; transition: transform 0.6s var(--ease); }
+.service:hover .service__img img { transform: scale(1.05); }
+.service__no { position: absolute; left: 14px; top: 14px; padding: 5px 9px; border-radius: 6px; background: rgba(21, 24, 29, 0.78); color: #fff; font: 700 0.75rem/1 var(--display); letter-spacing: 0.06em; }
+.service__body { padding: 22px 22px 24px; border-top: 3px solid transparent; transition: border-color 0.25s; }
+.service:hover .service__body { border-color: var(--orange); }
 .service__body h3 { margin-bottom: 8px; }
 .service__body p { margin: 0; font-size: 0.93rem; color: var(--muted); }
 

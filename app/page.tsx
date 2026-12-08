@@ -9,7 +9,7 @@ import OpenBadge from "@/components/OpenBadge";
 import QuickBar from "@/components/QuickBar";
 import {
   ArrowIcon, AwardIcon, CheckIcon, ClockIcon, CrossIcon, DocIcon, DropIcon, GaugeIcon, GlobeIcon,
-  InstagramIcon, Mark, PhoneIcon, PinIcon, ServiceIcon, ShieldIcon, StarIcon, TimerIcon, UvIcon, WhatsAppIcon,
+  InstagramIcon, Mark, PhoneIcon, PinIcon, ShieldIcon, StarIcon, TimerIcon, UvIcon, WhatsAppIcon,
 } from "@/components/Icons";
 
 /* ---------- Yapılandırılmış veri (yerel SEO + zengin sonuçlar) ---------- */
@@ -227,10 +227,10 @@ export default function Home() {
             <div className="services">
               {services.map((s, i) => (
                 <article className="service" key={s.title} data-reveal>
-                  <div className="service__head">
-                    <span className="service__icon"><ServiceIcon name={s.icon} /></span>
+                  <figure className="service__img">
+                    <Image src={s.photo.src} alt={s.photo.alt} fill sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 23vw" />
                     <span className="service__no">{String(i + 1).padStart(2, "0")}</span>
-                  </div>
+                  </figure>
                   <div className="service__body">
                     <h3>{s.title}</h3>
                     <p>{s.text}</p>
