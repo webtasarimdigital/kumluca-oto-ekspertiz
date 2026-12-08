@@ -7,7 +7,7 @@ import "./globals.css";
 
 const title = "Kumluca Oto Ekspertiz | Dynobil Kumluca Yetkili Bayi – Antalya";
 const description =
-  "Kumluca oto ekspertiz için Dynobil Kumluca yetkili bayi: dyno motor testi, kaporta-boya, alt takım, fren-süspansiyon ve OBD arıza tespiti. Google'da 4,9★. Randevu: 0553 644 77 43.";
+  "Kumluca oto ekspertiz için Dynobil Kumluca yetkili bayi: dyno motor testi, kaporta-boya, alt takım, fren-süspansiyon ve OBD arıza tespiti. Google'da 4,9★. Randevu: 0553 033 41 27.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

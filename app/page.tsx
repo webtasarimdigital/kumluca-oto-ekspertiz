@@ -25,6 +25,8 @@ const jsonLd = {
         "Kumluca'da Dynobil yetkili bayi olarak ikinci el araçlar için dinamometre performans testi, kaporta-boya, beyin (OBD), fren, süspansiyon, yanal kayma ve alt takım kontrolü içeren tarafsız oto ekspertiz hizmeti.",
       url: `${SITE_URL}/`,
       telephone: site.phoneE164,
+      employee: { "@type": "Person", name: site.contactName, jobTitle: "Yetkili" },
+      contactPoint: { "@type": "ContactPoint", telephone: site.phoneE164, contactType: "customer service", name: site.contactName, areaServed: "TR", availableLanguage: "Turkish" },
       image: [`${SITE_URL}/og-image.jpg`, photos.building.src, photos.hall.src, photos.storefront.src],
       logo: `${SITE_URL}/icon.svg`,
       priceRange: "₺₺",
@@ -414,7 +416,7 @@ export default function Home() {
                 </a>
                 <a className="ccard" href={tel} data-reveal>
                   <span className="ccard__icon"><PhoneIcon className="i" /></span>
-                  <span><small>Telefon</small><b>{site.phone}</b><em>Randevu ve bilgi hattı</em></span>
+                  <span><small>Telefon · Randevu</small><b>{site.phone}</b><em>Yetkili: {site.contactName}</em></span>
                   <ArrowIcon className="ccard__go" />
                 </a>
                 <a className="ccard" href={site.whatsapp} target="_blank" rel="noopener" data-reveal>
@@ -474,7 +476,7 @@ export default function Home() {
             <h3>İletişim</h3>
             <ul className="footer__contact">
               <li><PinIcon className="i" /><span>{site.address.street}<br />{site.address.postalCode} {site.address.locality} / {site.address.region}</span></li>
-              <li><PhoneIcon className="i" /><a href={tel}>{site.phone}</a></li>
+              <li><PhoneIcon className="i" /><span><a href={tel}>{site.phone}</a><br />Yetkili: {site.contactName}</span></li>
               <li><ClockIcon className="i" /><span>{site.hours}<br />Pazar kapalı</span></li>
             </ul>
           </div>

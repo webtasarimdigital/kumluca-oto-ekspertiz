@@ -77,7 +77,7 @@ export default function Header() {
           <div className="header__actions">
             <a className="header__phone" href={`tel:${site.phoneE164}`}>
               <span className="header__phone-icon"><PhoneIcon className="i" /></span>
-              <span><small>Randevu hattı</small><b>{site.phone}</b></span>
+              <span><small>{site.contactName} · Randevu</small><b>{site.phone}</b></span>
             </a>
             <a className="btn btn--primary btn--sm" href={site.whatsapp} target="_blank" rel="noopener">Randevu Al</a>
           </div>

@@ -37,7 +37,7 @@ Canonical, sitemap, robots ve Open Graph adresleri buradan üretilir (varsayıla
 ## Google'da 1. sayfa için kontrol listesi
 - [ ] Siteyi **Google Search Console**'a ekleyin, `/sitemap.xml` gönderin, ana sayfa için "Dizine eklenmesini iste" deyin.
 - [ ] **Google İşletme Profili** → "Web sitesi" alanına bu siteyi ekleyin (şu an boş). Yerel sıralamada en etkili adımlardan biri.
-- [ ] İşletme adı, adres ve telefon her yerde birebir aynı olsun: *Dynobil Kumluca Oto Ekspertiz · Meydan Mah. Ahmet Ali Ağa Blv. No:77 · 0553 644 77 43*. Eski `kumluca.dynobil.com` sitesindeki 0543 269 97 97 numarası ve saatler güncel değil; Dynobil merkezden güncelletin.
+- [ ] İşletme adı, adres ve telefon her yerde birebir aynı olsun: *Dynobil Kumluca Oto Ekspertiz · Meydan Mah. Ahmet Ali Ağa Blv. No:77 · 0553 033 41 27 (Mert Topal)*. Google İşletme Profili, `dynobil.com/bayiler/kumluca-oto-ekspertiz` (şu an 0553 644 77 43 ve Furkan Şahin yazıyor) ve eski `kumluca.dynobil.com` sitesi (0543 269 97 97) güncel değil; hepsini 0553 033 41 27 olarak güncelletin.
 - [ ] Müşterilerden "Kumluca" ve "ekspertiz" kelimelerinin geçtiği Google yorumları isteyin, her yoruma yanıt verin.
 - [ ] Google İşletme Profili'ne haftada 1–2 fotoğraf / gönderi ekleyin.
 - [ ] Dynobil bayi sayfasından (`dynobil.com/bayiler/kumluca-oto-ekspertiz`) bu siteye link verilmesini isteyin.

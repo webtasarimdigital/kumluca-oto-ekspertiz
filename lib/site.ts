@@ -30,9 +30,10 @@ export const photos = {
 export const site = {
   name: "Dynobil Kumluca Oto Ekspertiz",
   shortName: "Kumluca Oto Ekspertiz",
-  phone: "0553 644 77 43",
-  phoneE164: "+905536447743",
-  whatsapp: "https://wa.me/905536447743?text=Merhaba%2C%20ekspertiz%20randevusu%20almak%20istiyorum.",
+  phone: "0553 033 41 27",
+  contactName: "Mert Topal",
+  phoneE164: "+905530334127",
+  whatsapp: "https://wa.me/905530334127?text=Merhaba%2C%20ekspertiz%20randevusu%20almak%20istiyorum.",
   instagram: "https://www.instagram.com/dynobil_kumluca/",
   dynobilPage: "https://dynobil.com/bayiler/kumluca-oto-ekspertiz",
   address: {
@@ -99,7 +100,7 @@ export const reviews = [
 export const faqs = [
   { q: "Kumluca'da oto ekspertiz nerede yaptırılır?", a: "Dynobil Kumluca Oto Ekspertiz, Meydan Mahallesi Ahmet Ali Ağa Bulvarı No:77, Kumluca / Antalya adresinde pazartesi–cumartesi 08:00–19:00 arasında hizmet verir." },
   { q: "Oto ekspertiz ne kadar sürer?", a: "Seçilen pakete ve aracın durumuna göre ortalama 45 dakika ile 1 saat arasında tamamlanır." },
-  { q: "Kumluca oto ekspertiz fiyatları ne kadar?", a: "Fiyat, seçtiğiniz paketin kapsamına göre değişir. Güncel paket fiyatları için 0553 644 77 43 numarasını arayabilir veya WhatsApp üzerinden yazabilirsiniz." },
+  { q: "Kumluca oto ekspertiz fiyatları ne kadar?", a: "Fiyat, seçtiğiniz paketin kapsamına göre değişir. Güncel paket fiyatları için 0553 033 41 27 numarasından Mert Topal'a ulaşabilir veya WhatsApp üzerinden yazabilirsiniz." },
   { q: "Ekspertiz ücretini kim öder?", a: "Genellikle aracın durumunu öğrenmek isteyen alıcı öder; ancak alıcı ve satıcı kendi aralarında farklı şekilde anlaşabilir." },
   { q: "Dinamometre (dyno) testi nedir?", a: "Dinamometre testi aracın motor gücünü ve torkunu yük altında ölçer. Fabrika değeriyle karşılaştırıldığında motor ve aktarma organlarında gizli bir sorun olup olmadığını gösterir." },
   { q: "Uzaktan ekspertiz yapıyor musunuz?", a: "Evet. Şehir dışından araç alacak müşterilerimiz için aracın ekspertizini yapıp raporu iletiyoruz; böylece yol ve zaman kaybı yaşamazsınız." },
