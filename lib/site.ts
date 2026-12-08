@@ -11,6 +11,10 @@ const g = (id: string, w = 1600) => `https://lh3.googleusercontent.com/gps-cs-s/
 export type Photo = { src: string; w: number; h: number; alt: string };
 
 export const photos = {
+  // Güncel çekimler (firma tarafından iletildi, /public/img)
+  facade: { src: "/img/kumluca-oto-ekspertiz-dynobil-bayi-cephe.jpg", w: 2048, h: 1536, alt: "Dynobil Kumluca Oto Ekspertiz güvenilir ekspertiz noktası bina cephesi ve araç girişi" },
+  salon: { src: "/img/kumluca-oto-ekspertiz-dynobil-salon.jpg", w: 2048, h: 1536, alt: "Dynobil Kumluca ekspertiz salonu, lift ve fren-süspansiyon test hattı" },
+  salonLine: { src: "/img/kumluca-oto-ekspertiz-salonu-test-hatti.jpg", w: 2048, h: 1536, alt: "Kumluca oto ekspertiz salonunda dinamometre ve yanal kayma test hattı" },
   storefront: { src: g("ANWiy9QqsoDWiaY6HQrMG0iCgSlz5JnaW4d9evSqsMzah7FzWuTVmyoPRqUA-6xyiGALFAloSSFCEZM_seCSiNM5-zFXJ-TsIGFs66JibtlZ6rUt_dxT9jo7elU4YEYOvcdhezoSe8XVjA", 1800), w: 2250, h: 4000, alt: "Dynobil Kumluca Oto Ekspertiz bayi binası ve giriş cephesi" },
   building: { src: g("ANWiy9R0U88idtfuKaiLlUddmtj8SMOQjKyGXRKD6VZmbDOLuiTeC97hf43y-UAwlst7tDHqZtB959XOn5JClpRnEC2yQOGafplsKJOhsbmHS7rgRQu73UJGUWoV1SQBgEM4mnf4Unxf"), w: 1024, h: 768, alt: "Kumluca Ahmet Ali Ağa Bulvarı üzerindeki Dynobil oto ekspertiz binası" },
   front: { src: g("ANWiy9QQ1UtZHxqpJaf1y5guuP2Fe7yRqLhJcp9Fjh6CcPyOf1ZT_hukP60P2_yRXfQlsE1HQOScZoOoT3fBZ06TTwSAXZ25E6u_E89v4xR16JeLxiGk54iYa5FtNUr3QUFjVkTUZ6Yt1Q"), w: 768, h: 1024, alt: "Dynobil Kumluca tabelası ve araç kabul girişi" },
@@ -52,7 +56,7 @@ export const site = {
 
 /** Ana hizmetler (fotoğraflı) */
 export const services: { title: string; text: string; photo: Photo }[] = [
-  { title: "Dinamometre Performans Testi", text: "Aracın beygir gücü, torku ve yürüyen aksamı dinamometre üzerinde gerçek yol yükünde ölçülür; fabrika değerinden sapmalar raporlanır.", photo: photos.hall },
+  { title: "Dinamometre Performans Testi", text: "Aracın beygir gücü, torku ve yürüyen aksamı dinamometre üzerinde gerçek yol yükünde ölçülür; fabrika değerinden sapmalar raporlanır.", photo: photos.salonLine },
   { title: "Kaporta & Boya Kontrolü", text: "Her panelde mikron ölçümü yapılır; orijinal, lokal boyalı, boyalı ve değişen parçalar şema üzerinde tek tek gösterilir.", photo: photos.car },
   { title: "Beyin (OBD) Kontrolü", text: "Motor beyni ve elektronik ünitelerdeki kayıtlı ya da silinmiş arıza kodları cihazla okunur, sistem hataları tespit edilir.", photo: photos.software },
   { title: "Fren Kontrolü", text: "Ön ve arka akslarda fren kuvveti, sağ-sol dengesi ve el freni verimi test cihazında ölçülerek güvenlik durumu belirlenir.", photo: photos.rollers },
@@ -108,6 +112,7 @@ export const faqs = [
 ];
 
 export const gallery: Photo[] = [
+  photos.facade, photos.salon, photos.salonLine,
   photos.building, photos.hall, photos.signNight, photos.rollers, photos.lane, photos.front,
   photos.car, photos.entranceNight, photos.under, photos.exterior, photos.plate, photos.rollers2,
 ];

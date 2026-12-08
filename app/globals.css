@@ -160,7 +160,7 @@ h3 { font-size: 1.12rem; font-weight: 700; }
 
 .hero__media { position: relative; height: clamp(460px, 44vw, 600px); }
 .hero__main { position: absolute; inset: 0 0 0 16%; margin: 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
-.hero__main img { object-fit: cover; object-position: 50% 14%; }
+.hero__main img { object-fit: cover; object-position: 42% 50%; }
 .hero__sub { position: absolute; left: 0; bottom: 8%; width: 40%; aspect-ratio: 4 / 3.4; margin: 0; border-radius: var(--radius); overflow: hidden; border: 6px solid var(--white); box-shadow: var(--shadow-lg); }
 .hero__sub img { object-fit: cover; }
 .hero__card {

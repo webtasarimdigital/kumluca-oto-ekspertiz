@@ -27,7 +27,7 @@ const jsonLd = {
       telephone: site.phoneE164,
       employee: { "@type": "Person", name: site.contactName, jobTitle: "Yetkili" },
       contactPoint: { "@type": "ContactPoint", telephone: site.phoneE164, contactType: "customer service", name: site.contactName, areaServed: "TR", availableLanguage: "Turkish" },
-      image: [`${SITE_URL}/og-image.jpg`, photos.building.src, photos.hall.src, photos.storefront.src],
+      image: [`${SITE_URL}/og-image.jpg`, `${SITE_URL}${photos.facade.src}`, `${SITE_URL}${photos.salon.src}`, `${SITE_URL}${photos.salonLine.src}`],
       logo: `${SITE_URL}/icon.svg`,
       priceRange: "₺₺",
       currenciesAccepted: "TRY",
@@ -116,10 +116,10 @@ export default function Home() {
 
             <div className="hero__media">
               <figure className="hero__main">
-                <Image src={photos.storefront.src} alt={photos.storefront.alt} fill priority sizes="(max-width: 1000px) 92vw, 40vw" />
+                <Image src={photos.facade.src} alt={photos.facade.alt} fill priority sizes="(max-width: 1000px) 92vw, 40vw" />
               </figure>
               <figure className="hero__sub">
-                <Image src={photos.hall.src} alt={photos.hall.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
+                <Image src={photos.salon.src} alt={photos.salon.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />
               </figure>
               <div className="hero__card">
                 <ClockIcon className="i" />
@@ -155,7 +155,7 @@ export default function Home() {
           <div className="wrap about">
             <div className="about__media">
               <figure className="about__a" data-reveal="image">
-                <Image src={photos.building.src} alt={photos.building.alt} fill sizes="(max-width: 1000px) 92vw, 34vw" />
+                <Image src={photos.salon.src} alt={photos.salon.alt} fill sizes="(max-width: 1000px) 92vw, 34vw" />
               </figure>
               <figure className="about__b" data-reveal="image">
                 <Image src={photos.signNight.src} alt={photos.signNight.alt} fill sizes="(max-width: 1000px) 45vw, 18vw" />

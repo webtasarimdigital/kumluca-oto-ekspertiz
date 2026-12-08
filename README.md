@@ -31,7 +31,7 @@ Canonical, sitemap, robots ve Open Graph adresleri buradan üretilir (varsayıla
 
 ## Yayına almadan önce
 1. **Alan adı:** Anahtar kelimeyi içeren bir alan adı bağlayın ve `NEXT_PUBLIC_SITE_URL`'i ayarlayın.
-2. **Fotoğraflar:** Tüm görseller Google İşletme Profilinizdeki fotoğraflardan geliyor (Next.js otomatik olarak AVIF/WebP'ye çevirip küçültüyor). Çoğu 1024 px; daha net bir görünüm için yüksek çözünürlüklü fotoğraflarınızı `public/img/` altına koyup `lib/site.ts`'deki `photos` listesinde ilgili `src` değerini değiştirin. Dosya adları SEO uyumlu olsun: `kumluca-oto-ekspertiz-dyno-test.jpg`.
+2. **Fotoğraflar:** Hero, kurumsal bölüm ve galerinin başındaki güncel çekimler `public/img/` içinde. Diğer görseller Google İşletme Profilinizdeki fotoğraflardan geliyor (Next.js otomatik olarak AVIF/WebP'ye çevirip küçültüyor). Çoğu 1024 px; daha net bir görünüm için yüksek çözünürlüklü fotoğraflarınızı `public/img/` altına koyup `lib/site.ts`'deki `photos` listesinde ilgili `src` değerini değiştirin. Dosya adları SEO uyumlu olsun: `kumluca-oto-ekspertiz-dyno-test.jpg`.
 3. **Instagram:** `instagram.com/dynobil_kumluca` şu an "sayfa bulunamadı" veriyor — doğru kullanıcı adını `lib/site.ts` içinde düzeltin.
 
 ## Google'da 1. sayfa için kontrol listesi
